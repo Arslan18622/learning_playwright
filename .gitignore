@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Pytest / BDD
+*.pytest_cache/
+*.coverage
+.coverage.*
+.cache/
+*.log
+
+# Allure and HTML reports
+reports/allure/
+reports/html/
+
+# Playwright test artifacts
+videos/
+images/
+screenshots/
+playwright-report/
+test-results/
+*.webm
+*.mp4
+*.png
+*.jpg
+
+# Config / Local env files
+*.ini
+*.env
+.env.*
+local_settings.py
+
+# IDE / Editors
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

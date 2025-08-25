@@ -1,0 +1,6 @@
+{
+  "url": "https://playwright.dev",
+  "username": "testuser",
+  "password": "securePass123",
+  "search_term": "pytest"
+}
