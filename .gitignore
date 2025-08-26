@@ -40,7 +40,6 @@ test-results/
 *.jpg
 
 # Config / Local env files
-*.ini
 *.env
 .env.*
 local_settings.py
