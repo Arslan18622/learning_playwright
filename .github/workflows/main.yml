@@ -50,7 +50,7 @@ jobs:
 
       - name: Run Pytest
         run: |
-          pytest --env=test --headed
+          pytest --env=test --headed --browser chromium
         continue-on-error: true
 
       - name: Generate Allure HTML Report
