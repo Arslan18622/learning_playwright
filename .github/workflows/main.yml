@@ -43,7 +43,7 @@ jobs:
 
       - name: Install Playwright browsers
         run: |
-          playwright install chromim
+          playwright install chromium
 
       - name: Run Pytest
         run: |
