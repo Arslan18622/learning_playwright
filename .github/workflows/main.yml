@@ -37,8 +37,7 @@ jobs:
             ${{ runner.os }}-pip-
 
       - name: Install Playwright browsers
-        run: |
-          playwright install --with-deps
+        run: python -m playwright install --with-deps
 
       - name: Run Pytest with Allure
         run: |
