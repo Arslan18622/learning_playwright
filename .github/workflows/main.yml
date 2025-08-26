@@ -11,9 +11,13 @@ jobs:
   tests:
     runs-on: ubuntu-latest
 
-    env: # 👈 Inject GitHub Secrets into environment
+    env:
       TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
       TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+      STAG_USERNAME: ${{ secrets.STAG_USERNAME }}
+      STAG_PASSWORD: ${{ secrets.STAG_PASSWORD }}
+      PROD_USERNAME: ${{ secrets.PROD_USERNAME }}
+      PROD_PASSWORD: ${{ secrets.PROD_PASSWORD }}
 
     steps:
       - name: Checkout repository
@@ -37,11 +41,18 @@ jobs:
         run: |
           pytest --env=test
 
-      - name: Upload Allure Results
+      - name: Generate Allure HTML Report
+        run: |
+          wget https://github.com/allure-framework/allure2/releases/download/2.29.0/allure-2.29.0.zip
+          unzip -q allure-2.29.0.zip -d /opt/
+          export PATH=$PATH:/opt/allure-2.29.0/bin
+          allure generate reports/allure -o reports/html --clean
+
+      - name: Upload Allure HTML Report
         uses: actions/upload-artifact@v4
         with:
-          name: allure-results
-          path: reports/allure
+          name: allure-html
+          path: reports/html
           if-no-files-found: warn
 
       - name: Upload Playwright Videos
