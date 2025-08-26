@@ -56,6 +56,13 @@ jobs:
           unzip -q allure-2.29.0.zip -d /opt/
           export PATH=$PATH:/opt/allure-2.29.0/bin
           allure generate reports/allure -o reports/html --clean
+          
+      - name: Upload Allure Raw Results
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: reports/allure
+          if-no-files-found: warn
 
       - name: Upload Allure HTML Report
         uses: actions/upload-artifact@v4
