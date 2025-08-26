@@ -36,9 +36,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pip-
 
-      - name: Install Playwright browsers
-        run: python -m playwright install --with-deps
-
       - name: Run Pytest with Allure
         run: |
           pytest --env=test
