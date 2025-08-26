@@ -43,7 +43,7 @@ jobs:
 
       - name: Install Playwright browsers
         run: |
-          playwright install --with-deps
+          playwright install chromim
 
       - name: Run Pytest
         run: |
@@ -77,3 +77,12 @@ jobs:
           name: test-videos
           path: videos
           if-no-files-found: ignore
+
+
+      - name: Deploy Report + Videos to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
