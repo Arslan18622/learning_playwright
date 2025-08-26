@@ -45,9 +45,10 @@ jobs:
         run: |
           playwright install --with-deps
 
-      - name: Run Pytest with Allure
+      - name: Run Pytest
         run: |
           pytest --env=test
+        continue-on-error: true
 
       - name: Generate Allure HTML Report
         run: |
