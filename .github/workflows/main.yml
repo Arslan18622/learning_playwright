@@ -47,8 +47,9 @@ jobs:
         run: |
           curl -L https://github.com/allure-framework/allure2/releases/download/2.29.0/allure-2.29.0.zip -o allure-2.29.0.zip
           powershell -Command "Expand-Archive -Path allure-2.29.0.zip -DestinationPath C:\allure -Force"
-          powershell -Command 'setx PATH \"$Env:PATH;C:\allure\allure-2.29.0\bin\"'
-          allure generate reports/allure --single-file -o reports/html --clean
+          # Run allure using full path explicitly
+          C:\allure\allure-2.29.0\bin\allure.bat generate reports/allure --single-file -o reports/html --clean
+
 
           
       - name: Upload Allure Raw Results
