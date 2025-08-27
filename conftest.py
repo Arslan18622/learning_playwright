@@ -25,33 +25,39 @@ def credentials(env):
 
 
 '''Maximize the browser'''
+# @pytest.fixture(scope="session")
+# def browser_type_launch_args(browser_type_launch_args):
+#     """Add maximize arguments for Chromium-based browsers"""
+#     launch_args = {**browser_type_launch_args}
+#
+#     # Add maximize and other useful arguments
+#     if "args" not in launch_args:
+#         launch_args["args"] = []
+#
+#     launch_args["args"].extend([
+#         "--start-maximized"
+#     ])
+#     return launch_args
+#
+#
+# @pytest.fixture(scope="session")
+# def browser_context_args(browser_context_args, browser_name):
+#     """Set context arguments based on browser type"""
+#     context_args = {**browser_context_args}
+#
+#     if browser_name in ['chromium', 'chrome', 'msedge']:
+#         # Allow Chromium browsers to maximize naturally
+#         context_args["no_viewport"] = True
+#     else:
+#         # For Firefox/WebKit, use large viewport (they don't support --start-maximized)
+#         context_args["viewport"] = {"width": 1920, "height": 1080}
+#
+#     return context_args
+
 @pytest.fixture(scope="session")
-def browser_type_launch_args(browser_type_launch_args):
-    """Add maximize arguments for Chromium-based browsers"""
-    launch_args = {**browser_type_launch_args}
-
-    # Add maximize and other useful arguments
-    if "args" not in launch_args:
-        launch_args["args"] = []
-
-    launch_args["args"].extend([
-        "--start-maximized"
-    ])
-    return launch_args
-
-
-@pytest.fixture(scope="session")
-def browser_context_args(browser_context_args, browser_name):
-    """Set context arguments based on browser type"""
+def browser_context_args(browser_context_args):
     context_args = {**browser_context_args}
-
-    if browser_name in ['chromium', 'chrome', 'msedge']:
-        # Allow Chromium browsers to maximize naturally
-        context_args["no_viewport"] = True
-    else:
-        # For Firefox/WebKit, use large viewport (they don't support --start-maximized)
-        context_args["viewport"] = {"width": 1920, "height": 1080}
-
+    context_args["viewport"] = {"width": 1920, "height": 1080}
     return context_args
 
 '''
