@@ -1,5 +1,6 @@
 import allure
 import pytest
+from screeninfo import get_monitors
 
 from utils.env_loader import get_credentials, get_base_url, get_env
 
@@ -22,8 +23,16 @@ def credentials(env):
 
 '''Maximize the browser'''
 @pytest.fixture(scope="session")
+# def browser_context_args(browser_context_args):
+#     context_args = {**browser_context_args, "viewport": {"width": 1920, "height": 1080}}
+#     return context_args
+
 def browser_context_args(browser_context_args):
-    context_args = {**browser_context_args, "viewport": {"width": 1920, "height": 1080}}
+    # Get the primary monitor's resolution
+    monitor = get_monitors()[0]
+    width, height = monitor.width, monitor.height
+
+    context_args = {**browser_context_args, "viewport": {"width": width, "height": height}}
     return context_args
 
 @pytest.fixture(scope="session")
