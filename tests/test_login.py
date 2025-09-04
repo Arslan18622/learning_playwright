@@ -36,17 +36,18 @@ def click_yes_button(login_page):
     login_page.click_yes()
 
 @then("the ASDA logo should be visible")
-def verify_logo(groups_page):
+def verify_logo(groups_page,page):
+    # page.pause()
     groups_page.verify_logo()
 
 @when("the user click on the toggle at top left")
 def click_toggle_button(groups_page):
     groups_page.click_toggle()
-    time.sleep(5)
 
-@then("the user click on logout")
-def click_logout_button(groups_page,test):
+
+@when("the user click on logout")
+def click_logout_button(groups_page):
     groups_page.click_logout()
-    test.pause()
+
 
 

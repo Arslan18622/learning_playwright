@@ -26,24 +26,35 @@ def password(env):
 
 '''Maximize the browser'''
 @pytest.fixture(scope="session")
-# def browser_context_args(browser_context_args):
-#     context_args = {**browser_context_args, "viewport": {"width": 1920, "height": 1080}}
-#     return context_args
+def browser_type_launch_args():
+    return {
+        "headless": False,
+        "args": ["--window-position=0,0"]
+    }
 
-def browser_context_args(browser_context_args):
-    # Get the primary monitor's resolution
-    monitor = get_monitors()[0]
-    width, height = monitor.width, monitor.height
 
-    context_args = {**browser_context_args, "viewport": {"width": width, "height": height}}
-    return context_args
 
 @pytest.fixture(scope="session")
-def browser_type_launch_args(browser_type_launch_args):
-    return {
-        **browser_type_launch_args,
-        "args": ["--window-position=0,0"],   # set browser window position
-    }
+def browser_context_args(browser_context_args):
+    context_args = {**browser_context_args, "viewport": {"width": 1440, "height": 911}}
+    return context_args
+
+
+
+# def browser_context_args(browser_context_args):
+#     # Get the primary monitor's resolution
+#     monitor = get_monitors()[0]
+#     width, height = monitor.width, monitor.height
+#
+#     context_args = {**browser_context_args, "viewport": {"width": width, "height": height}}
+#     return context_args
+#
+# @pytest.fixture(scope="session")
+# def browser_type_launch_args(browser_type_launch_args):
+#     return {
+#         **browser_type_launch_args,
+#         "args": ["--window-position=0,0"],   # set browser window position
+#     }
 
 '''
 Saving images in case of failure and then attaching with allure
