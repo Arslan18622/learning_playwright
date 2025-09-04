@@ -1,6 +1,6 @@
 import pytest
 
-from pages.home import HomePage
+from pages.groups_page import GroupsPage
 from pages.login_page import LoginPage
 
 
@@ -9,5 +9,5 @@ def login_page(page) -> LoginPage:
     return LoginPage(page)
 
 @pytest.fixture
-def home_page(page) -> HomePage:
-    return HomePage(page)
+def groups_page(page) -> GroupsPage:
+    return GroupsPage(page)

@@ -1,8 +1,7 @@
 import allure
 import pytest
 from screeninfo import get_monitors
-
-from utils.env_loader import get_credentials, get_base_url, get_env
+from utils.env_loader import get_base_url, get_env, get_user_name, get_password
 
 def pytest_addoption(parser):
     parser.addoption("--env", action="store", default="test", choices=["test", "stag", "prod"], help="Environment: test, stag, prod")
@@ -17,8 +16,12 @@ def base_url(env):
     return get_base_url(env)
 
 @pytest.fixture(scope="session")
-def credentials(env):
-    return get_credentials(env)
+def user_name(env):
+    return get_user_name(env)
+
+@pytest.fixture(scope="session")
+def password(env):
+    return get_password(env)
 
 
 '''Maximize the browser'''

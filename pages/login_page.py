@@ -16,11 +16,33 @@ class LoginPage(BasePage):
 
     def __init__(self, page):
         super().__init__(page)
-        self.txt_username = self.page.get_by_role("textbox", name="Enter your username here")
-        self.txt_password = self.page.get_by_role("textbox", name="Enter your password here")
-        self.btn_submit = self.page.get_by_role("button", name="Log In")
+        self.btnLogIn = page.locator("[data-test-id=\"primaryButton\"]")
+        self.txt_username = page.get_by_role("textbox", name="Enter your email, phone, or")
+        self.btnNext = page.get_by_role("button", name="Next")
+        self.txt_password = page.get_by_role("textbox", name="Enter the password for ritest")
+        self.btnSignIn = page.get_by_role("button", name="Sign in")
+        self.btnYes = page.get_by_role("button", name="Yes")
 
-    def login(self, username: str, password: str):
+
+    def click_login(self):
+        self.btnLogIn.click()
+
+    def enter_username(self, username):
         self.txt_username.fill(username)
+
+    def enter_password(self, password):
         self.txt_password.fill(password)
-        self.btn_submit.click()
+
+    def click_next(self):
+        self.btnNext.click()
+
+    def click_sign_in(self):
+        self.btnSignIn.click()
+
+    def click_yes(self):
+        self.btnYes.click()
+    #
+    # def login(self, username: str, password: str):
+    #     self.txt_username.fill(username)
+    #     self.txt_password.fill(password)
+    #     self.btn_submit.click()

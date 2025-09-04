@@ -1,23 +1,52 @@
+import time
 from pytest_bdd import scenarios, given, when, then
-from fixtures.page_objects import login_page, home_page
+from fixtures.page_objects import login_page, groups_page
 
 
 scenarios('../features')
 
 @given("the user is on the Login page")
 def i_on_login_page(login_page, base_url):
-    login_page.navigate(f"{base_url}/")
+    login_page.navigate(f"{base_url}")
 
-@when("the user enters credentials")
-def enter_valid_credentials(credentials,login_page):
-    username, password = credentials
-    login_page.login(username, password)
-    login_page.wait_for_load_state('networkidle')
+@when("the user clicks on Login with SSO button")
+def click_login_with_sso_button(login_page):
+    login_page.click_login()
 
-@then("that the rider panel label exists")
-def verify_label(home_page):
-    home_page.verify_label()
+@when("the user enters the email")
+def enter_email(login_page, user_name):
+    username = user_name
+    login_page.enter_username(username)
 
-@then("the logout button is visible")
-def verify_label(home_page):
-    home_page.verify_logout()
+@when("the user clicks on Next button")
+def click_next_button(login_page):
+    login_page.click_next()
+
+@when("the user enters the password")
+def enter_password(login_page, password):
+    password = password
+    login_page.enter_password(password)
+
+@when("the user click on Sign in button")
+def click_sign_in_button(login_page):
+    login_page.click_sign_in()
+
+@when("the user clicks on Yes button")
+def click_yes_button(login_page):
+    login_page.click_yes()
+
+@then("the ASDA logo should be visible")
+def verify_logo(groups_page):
+    groups_page.verify_logo()
+
+@when("the user click on the toggle at top left")
+def click_toggle_button(groups_page):
+    groups_page.click_toggle()
+    time.sleep(5)
+
+@then("the user click on logout")
+def click_logout_button(groups_page,test):
+    groups_page.click_logout()
+    test.pause()
+
+

@@ -3,18 +3,13 @@ Feature: Login Functionality
   @smoke @regression
   Scenario: Successful login 1
     Given the user is on the Login page
-    When the user enters credentials
-    Then that the rider panel label exists
-    Then the logout button is visible
+    When the user clicks on Login with SSO button
+    When the user enters the email
+    When the user clicks on Next button
+    When the user enters the password
+    When the user click on Sign in button
+    When the user clicks on Yes button
+    Then the ASDA logo should be visible
+    When the user click on the toggle at top left
+    And the user click on logout
 
-  @smoke @regression
-  Scenario: Successful login 2
-    Given the user is on the Login page
-    When the user enters credentials
-    Then the logout button is visible
-
-  @smoke @regression
-  Scenario: Successful login 3
-    Given the user is on the Login page
-    When the user enters credentials
-    Then that the rider panel label exists
