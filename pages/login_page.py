@@ -41,8 +41,11 @@ class LoginPage(BasePage):
 
     def click_yes(self):
         self.btnYes.click()
-    #
-    # def login(self, username: str, password: str):
-    #     self.txt_username.fill(username)
-    #     self.txt_password.fill(password)
-    #     self.btn_submit.click()
+
+    def login(self, user_name, password):
+        self.click_login()
+        self.enter_username(user_name)
+        self.click_next()
+        self.enter_password(password)
+        self.click_next()
+        self.click_yes()

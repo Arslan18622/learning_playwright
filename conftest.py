@@ -1,6 +1,8 @@
+from typing import Any, Generator
+
 import allure
 import pytest
-from screeninfo import get_monitors
+from playwright.sync_api import Browser, Page
 from utils.env_loader import get_base_url, get_env, get_user_name, get_password
 
 def pytest_addoption(parser):
@@ -24,37 +26,15 @@ def password(env):
     return get_password(env)
 
 
-'''Maximize the browser'''
-@pytest.fixture(scope="session")
-def browser_type_launch_args():
-    return {
-        "headless": False,
-        "args": ["--window-position=0,0"]
-    }
-
-
-
+'''Setting the viewport explicitly'''
 @pytest.fixture(scope="session")
 def browser_context_args(browser_context_args):
-    context_args = {**browser_context_args, "viewport": {"width": 1440, "height": 911}}
+    context_args = {
+        **browser_context_args,
+        "viewport": {"width": 1920, "height": 950 }
+    }
     return context_args
 
-
-
-# def browser_context_args(browser_context_args):
-#     # Get the primary monitor's resolution
-#     monitor = get_monitors()[0]
-#     width, height = monitor.width, monitor.height
-#
-#     context_args = {**browser_context_args, "viewport": {"width": width, "height": height}}
-#     return context_args
-#
-# @pytest.fixture(scope="session")
-# def browser_type_launch_args(browser_type_launch_args):
-#     return {
-#         **browser_type_launch_args,
-#         "args": ["--window-position=0,0"],   # set browser window position
-#     }
 
 '''
 Saving images in case of failure and then attaching with allure
