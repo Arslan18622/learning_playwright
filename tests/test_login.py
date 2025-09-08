@@ -39,14 +39,18 @@ def click_yes_button(login_page):
 def verify_logo(groups_page):
     groups_page.verify_logo()
 
-@when("the user click on the toggle at top left")
+@then("the user clicks on the toggle at top left")
 def click_toggle_button(groups_page):
     groups_page.click_toggle()
+    time.sleep(3)
 
-
-@when("the user click on logout")
+@then("the user clicks on logout")
 def click_logout_button(groups_page):
     groups_page.click_logout()
 
+@then("the user see the logout success message")
+def verify_logout_message(login_page,page):
+    login_page.verify_logout_message()
+    page.pause()
 
 
