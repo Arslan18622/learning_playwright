@@ -1,3 +1,5 @@
+from playwright.sync_api import expect
+
 from pages.base_page import BasePage
 
 
@@ -22,6 +24,7 @@ class LoginPage(BasePage):
         self.txt_password = page.get_by_role("textbox", name="Enter the password for ritest")
         self.btnSignIn = page.get_by_role("button", name="Sign in")
         self.btnYes = page.get_by_role("button", name="Yes")
+        self.logout_message = page.get_by_text("Successfully logged out of Stockwise App")
 
 
     def click_login(self):
@@ -41,6 +44,9 @@ class LoginPage(BasePage):
 
     def click_yes(self):
         self.btnYes.click()
+
+    def verify_logout_message(self):
+        expect(self.logout_message).to_have_text("Successfully logged out of Stockwise App")
 
     def login(self, user_name, password):
         self.click_login()
