@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import allure
 import pytest
 from screeninfo import get_monitors
@@ -23,27 +26,18 @@ def user_name(env):
 def password(env):
     return get_password(env)
 
+@pytest.fixture(scope="function")
+def group_data():
+    json_path = Path(__file__).parent / "test_data" / "user_data.json"
+    with open(json_path, "r", encoding="utf-8") as f:
+        return json.load(f)["groups"]
+
 
 '''Maximize the browser'''
 @pytest.fixture(scope="session")
 def browser_context_args(browser_context_args):
     context_args = {**browser_context_args, "viewport": {"width": 1920, "height": 950}}
     return context_args
-
-# def browser_context_args(browser_context_args):
-#     # Get the primary monitor's resolution
-#     monitor = get_monitors()[0]
-#     width, height = monitor.width, monitor.height
-#
-#     context_args = {**browser_context_args, "viewport": {"width": width, "height": height}}
-#     return context_args
-
-# @pytest.fixture(scope="session")
-# def browser_type_launch_args(browser_type_launch_args):
-#     return {
-#         **browser_type_launch_args,
-#         "args": ["--window-position=0,0"],   # set browser window position
-#     }
 
 '''
 Saving images in case of failure and then attaching with allure

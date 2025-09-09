@@ -3,7 +3,7 @@ from pytest_bdd import scenarios, given, when, then
 from fixtures.page_objects import login_page, groups_page
 
 
-scenarios('../features')
+scenarios('../features/login.feature')
 
 @given("the user is on the Login page")
 def i_on_login_page(login_page, base_url):

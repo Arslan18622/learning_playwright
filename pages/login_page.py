@@ -53,5 +53,5 @@ class LoginPage(BasePage):
         self.enter_username(user_name)
         self.click_next()
         self.enter_password(password)
-        self.click_next()
+        self.click_sign_in()
         self.click_yes()

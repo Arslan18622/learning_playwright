@@ -1,6 +1,11 @@
 {
-  "url": "https://playwright.dev",
-  "username": "testuser",
-  "password": "securePass123",
-  "search_term": "pytest"
+ "groups":{
+  "create_group": {
+   "group_name": "Automation",
+   "group_description": "Test Group Description",
+   "available_store_search": "5586"
+  },
+  "group_search_text": "Automation"
+ }
+
 }
