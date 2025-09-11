@@ -1,7 +1,11 @@
 Feature: Group Module
+
+Background:
+    Given the user is logged in into the portal and on Groups page
+
 @smoke
 Scenario: Successful create group
-  Given the user is logged in into the portal and on Groups page
+
   When the user clicks on create button
   When the user enter the Group name
   When the user enter the Group Description
@@ -14,8 +18,6 @@ Scenario: Successful create group
 
   @regression
   Scenario: Search for created group
-    Given the user is logged in into the portal and on Groups page
     When the user clicks on the search field
     Then the user enters the group name
-    And the user selects the newly created group
-    And the user clicks on the close button
+    And verify that newly created group exist in search list

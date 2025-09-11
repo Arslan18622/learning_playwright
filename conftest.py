@@ -1,10 +1,8 @@
-import json
-from pathlib import Path
-
 import allure
 import pytest
-from screeninfo import get_monitors
-from utils.env_loader import get_base_url, get_env, get_user_name, get_password
+
+from utils.data_helpers import get_cwd
+from utils.env_helpers import get_base_url, get_env, get_user_name, get_password
 
 def pytest_addoption(parser):
     parser.addoption("--env", action="store", default="test", choices=["test", "stag", "prod"], help="Environment: test, stag, prod")
@@ -26,11 +24,10 @@ def user_name(env):
 def password(env):
     return get_password(env)
 
-@pytest.fixture(scope="function")
-def group_data():
-    json_path = Path(__file__).parent / "test_data" / "user_data.json"
-    with open(json_path, "r", encoding="utf-8") as f:
-        return json.load(f)["groups"]
+'''Fixture to get the current working directory, if required'''
+@pytest.fixture(scope="session")
+def get_working_dir():
+    return get_cwd()
 
 
 '''Maximize the browser'''
@@ -38,6 +35,21 @@ def group_data():
 def browser_context_args(browser_context_args):
     context_args = {**browser_context_args, "viewport": {"width": 1920, "height": 950}}
     return context_args
+
+# def browser_context_args(browser_context_args):
+#     # Get the primary monitor's resolution
+#     monitor = get_monitors()[0]
+#     width, height = monitor.width, monitor.height
+#
+#     context_args = {**browser_context_args, "viewport": {"width": width, "height": height}}
+#     return context_args
+
+@pytest.fixture(scope="session")
+def browser_type_launch_args(browser_type_launch_args):
+    return {
+        **browser_type_launch_args,
+        "args": ["--window-position=0,0"],   # set browser window position
+    }
 
 '''
 Saving images in case of failure and then attaching with allure
