@@ -1,11 +1,11 @@
 {
  "groups":{
   "create_group": {
-   "group_name": "Automation Test",
+   "group_name": "Playwright Group",
    "group_description": "Test Group Description",
    "available_store_search": "5586"
   },
-  "group_search_term": "Automation Test"
+  "group_search_term": "Playwright Group"
  }
 
 }

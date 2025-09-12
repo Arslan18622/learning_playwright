@@ -53,7 +53,7 @@ def click_save(groups_page, page):
 @then("the user see success message for group creation")
 def verify_group_created(groups_page):
     groups_page.verify_group_success_msg()
-    time.sleep(2)
+    time.sleep(1)
 
 @when("the user clicks on the search field")
 def click_search_field(groups_page):
@@ -70,7 +70,8 @@ def enter_newly_created_group(groups_page, group_data):
 def select_new_group(groups_page, group_data,page):
     time.sleep(3)
     group_name = group_data["group_search_term"]
-    groups_page.verify_group_by_name(group_name)
+    groups_page.set_group_name(group_name)
+    groups_page.verify_group_by_name()
 
 
 @then("the user clicks on the searched group")

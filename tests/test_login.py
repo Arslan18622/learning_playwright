@@ -1,7 +1,6 @@
 import time
 
-import pytest
-from pytest_bdd import scenarios, given, when, then, scenario
+from pytest_bdd import scenarios, given, when, then
 from fixtures.page_objects import login_page, groups_page
 
 scenarios('../features/login.feature')
