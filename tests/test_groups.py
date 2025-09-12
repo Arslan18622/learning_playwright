@@ -68,12 +68,25 @@ def enter_newly_created_group(groups_page, group_data):
 
 @then("verify that newly created group exist in search list")
 def select_new_group(groups_page, group_data,page):
-    page.pause()
+    time.sleep(3)
     group_name = group_data["group_search_term"]
     groups_page.verify_group_by_name(group_name)
 
 
-# @then("the user clicks on the close button")
-# def click_close_btn(groups_page):
-#     groups_page.click_close_btn()
+@then("the user clicks on the searched group")
+def click_searched_group(groups_page, group_data):
+    group_name = group_data["group_search_term"]
+    groups_page.click_searched_group(group_name)
+
+@then("the user clicks on the Delete button")
+def click_delete_btn(groups_page):
+    groups_page.click_delete_btn()
+
+@then("the user clicks on the Yes button")
+def click_yes_btn(groups_page):
+    groups_page.click_yes_btn()
+
+@then("the user see the success message for group deletion")
+def verify_group_delete_msg(groups_page):
+    groups_page.verify_group_delete_msg()
 

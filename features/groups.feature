@@ -16,8 +16,18 @@ Scenario: Successful create group
   And the user clicks on the save button
   Then the user see success message for group creation
 
-  @regression
-  Scenario: Search for created group
-    When the user clicks on the search field
-    Then the user enters the group name
-    And verify that newly created group exist in search list
+@smoke
+Scenario: Search for created group
+  When the user clicks on the search field
+  Then the user enters the group name
+  And verify that newly created group exist in search list
+
+@regression
+Scenario: Delete the created group
+  When the user clicks on the search field
+  Then the user enters the group name
+  And verify that newly created group exist in search list
+  Then the user clicks on the searched group
+  And the user clicks on the Delete button
+  And the user clicks on the Yes button
+  Then the user see the success message for group deletion

@@ -1,6 +1,6 @@
 Feature: Login Functionality
 @smoke
-@pytest.mark.order(1)
+
 Scenario: Successful login 1
   Given the user is on the Login page
   When the user clicks on Login with SSO button
