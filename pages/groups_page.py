@@ -22,9 +22,7 @@ class GroupsPage(BasePage):
         self.group_success_msg = page.get_by_text("Group created")
         self.search_field = page.locator("[data-test-id=\"searchBar\"]")
         self.newly_created_group =  page.locator("[data-test-id=\"searchBar\"]")
-        # self.searched_result = self.page.locator('h1.capitalize.text-black.text-sm')
-        self.searched_result = None
-        self.click_group = self.page.locator("a").filter(has=self.page.locator("h1.capitalize.text-black.text-sm"))
+        self.searched_group_name = None
         self.delete_btn = page.get_by_role("button", name="Delete")
         self.yes_btn = page.get_by_role("button", name="Yes")
         self.group_delete_msg = page.get_by_text("Group deleted")
@@ -32,11 +30,13 @@ class GroupsPage(BasePage):
     def set_group_name(self,group_name):
         self._group_name = group_name
 
-
     @property
     def ele_searched_result(self):
         return self.page.locator('h1.capitalize.text-black.text-sm').and_(self.page.get_by_text(self._group_name, exact=True))
 
+    @property
+    def ele_searched_group(self):
+        return self.page.locator("a").filter(has=self.page.get_by_role("heading", name=self._group_name, exact=True))
 
     def verify_logo(self):
         expect(self.logo).to_be_visible()
@@ -81,13 +81,11 @@ class GroupsPage(BasePage):
         self.newly_created_group.fill(group_search_text)
 
     def verify_group_by_name(self):
-        # expect(self.searched_result.and_(self.page.get_by_text(group_name, exact=True))).to_be_visible()
         expect(self.ele_searched_result).to_be_visible()
 
     def click_searched_group(self, group_name: str):
-        group_locator = self.page.locator("a").filter(has=self.page.get_by_role("heading", name=group_name))
-        expect(group_locator).to_be_visible()
-        group_locator.click()
+        expect(self.ele_searched_group).to_be_visible()
+        self.ele_searched_group.click()
 
     def click_delete_btn(self):
         self.delete_btn.click()

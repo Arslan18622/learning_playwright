@@ -68,7 +68,7 @@ def enter_newly_created_group(groups_page, group_data):
 
 @then("verify that newly created group exist in search list")
 def select_new_group(groups_page, group_data,page):
-    time.sleep(3)
+    time.sleep(1)
     group_name = group_data["group_search_term"]
     groups_page.set_group_name(group_name)
     groups_page.verify_group_by_name()
