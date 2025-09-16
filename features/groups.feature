@@ -3,9 +3,13 @@ Feature: Group Module
 Background:
     Given the user is logged in into the portal and on Groups page
 
+@regression
+Scenario: Verify the sorting
+  When the user clicks on the A-Z button
+  When the user clicks on the Z-A button
+
 @smoke
 Scenario: Successful create group
-
   When the user clicks on create button
   When the user enter the Group name
   When the user enter the Group Description
@@ -22,7 +26,7 @@ Scenario: Search for created group
   Then the user enters the group name
   And verify that newly created group exist in search list
 
-@regression
+@smoke
 Scenario: Delete the created group
   When the user clicks on the search field
   Then the user enters the group name

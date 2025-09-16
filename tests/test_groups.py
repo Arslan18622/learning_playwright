@@ -91,3 +91,13 @@ def click_yes_btn(groups_page):
 def verify_group_delete_msg(groups_page):
     groups_page.verify_group_delete_msg()
 
+@when("the user clicks on the A-Z button")
+def step_click_sort_az(groups_page,page):
+    #page.pause()
+    groups_page.click_sort_az_and_verify()
+
+
+@when("the user clicks on the Z-A button")
+def step_click_sort_za(groups_page):
+    groups_page.click_sort_za_and_verify()
+
