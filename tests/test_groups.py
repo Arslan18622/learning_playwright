@@ -1,10 +1,18 @@
 import time
-from pytest_bdd import scenarios, given, when, then
+
+import pytest
+from pytest_bdd import scenarios, given, when, then, parsers
 from fixtures.page_objects import login_page, groups_page
 from fixtures.json_data import group_data
-
+from utils.helper import skip_if_scenario_failed
 
 scenarios('../features/groups.feature')
+
+#Step for prerequisite check in dependent scenario
+@given(parsers.parse('prerequisite scenario "{scenario_nodeid}" passed'))
+def check_prerequisite_scenario(scenario_nodeid):
+    # Call helper to skip the test if prerequisite failed
+    skip_if_scenario_failed(scenario_nodeid)
 
 @given("the user is logged in into the portal and on Groups page")
 def user_is_logged_in(login_page,base_url, user_name, password):
@@ -46,9 +54,8 @@ def click_left(groups_page):
 
 
 @then("the user clicks on the save button")
-def click_save(groups_page, page):
+def click_save(groups_page):
     groups_page.click_save_btn()
-
 
 @then("the user see success message for group creation")
 def verify_group_created(groups_page):

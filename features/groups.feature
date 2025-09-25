@@ -3,6 +3,7 @@ Feature: Group Module
 Background:
     Given the user is logged in into the portal and on Groups page
 
+#@create_group
 @smoke
 Scenario: Successful create group
 
@@ -16,14 +17,17 @@ Scenario: Successful create group
   And the user clicks on the save button
   Then the user see success message for group creation
 
-@smoke
+#@depends=create_group
 Scenario: Search for created group
+  Given prerequisite scenario "tests/test_groups.py::test_successful_create_group" passed
   When the user clicks on the search field
   Then the user enters the group name
   And verify that newly created group exist in search list
 
-@regression
+#@depends=create_group @regression
+@smoke
 Scenario: Delete the created group
+  Given prerequisite scenario "tests/test_groups.py::test_successful_create_group" passed
   When the user clicks on the search field
   Then the user enters the group name
   And verify that newly created group exist in search list
@@ -31,3 +35,7 @@ Scenario: Delete the created group
   And the user clicks on the Delete button
   And the user clicks on the Yes button
   Then the user see the success message for group deletion
+
+
+
+
