@@ -75,7 +75,7 @@ def enter_newly_created_group(groups_page, group_data):
 
 @then("verify that newly created group exist in search list")
 def select_new_group(groups_page, group_data,page):
-    time.sleep(3)
+    time.sleep(1)
     group_name = group_data["group_search_term"]
     groups_page.set_group_name(group_name)
     groups_page.verify_group_by_name()
@@ -97,4 +97,14 @@ def click_yes_btn(groups_page):
 @then("the user see the success message for group deletion")
 def verify_group_delete_msg(groups_page):
     groups_page.verify_group_delete_msg()
+
+@when("the user clicks on the A-Z button")
+def step_click_sort_az(groups_page,page):
+    #page.pause()
+    groups_page.click_sort_az_and_verify()
+
+
+@when("the user clicks on the Z-A button")
+def step_click_sort_za(groups_page):
+    groups_page.click_sort_za_and_verify()
 

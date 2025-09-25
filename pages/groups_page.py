@@ -1,3 +1,5 @@
+import time
+
 from playwright.sync_api import expect
 
 from pages.base_page import BasePage
@@ -7,6 +9,7 @@ class GroupsPage(BasePage):
     def __init__(self, page):
         super().__init__(page)
         self._group_name = None
+        self._group_name_list = []
         self.logo = page.get_by_role("link", name="logo")
         self.toggle = page.locator("[data-test-id='toggleImg']")
         self.btn_logout = page.get_by_role("button", name="Log out")
@@ -22,21 +25,24 @@ class GroupsPage(BasePage):
         self.group_success_msg = page.get_by_text("Group created")
         self.search_field = page.locator("[data-test-id=\"searchBar\"]")
         self.newly_created_group =  page.locator("[data-test-id=\"searchBar\"]")
-        # self.searched_result = self.page.locator('h1.capitalize.text-black.text-sm')
-        self.searched_result = None
-        self.click_group = self.page.locator("a").filter(has=self.page.locator("h1.capitalize.text-black.text-sm"))
         self.delete_btn = page.get_by_role("button", name="Delete")
         self.yes_btn = page.get_by_role("button", name="Yes")
         self.group_delete_msg = page.get_by_text("Group deleted")
+        self.sort_az_btn = page.locator("label").filter(has_text="A-Z")
+        self.sort_za_btn = page.locator("label").filter(has_text="Z-A")
+        self.group_list_items = page.locator("h1.capitalize.text-black.text-sm")
 
     def set_group_name(self,group_name):
         self._group_name = group_name
 
-
     @property
     def ele_searched_result(self):
-        return self.page.locator('h1.capitalize.text-black.text-sm').and_(self.page.get_by_text(self._group_name, exact=True))
+        # return self.page.locator('h1.capitalize.text-black.text-sm').and_(self.page.get_by_text(self._group_name, exact=True))
+        return self.page.get_by_role("heading", name=self._group_name, exact=True)
 
+    @property
+    def ele_searched_group(self):
+        return self.page.locator("a").filter(has=self.ele_searched_result)
 
     def verify_logo(self):
         expect(self.logo).to_be_visible()
@@ -81,13 +87,11 @@ class GroupsPage(BasePage):
         self.newly_created_group.fill(group_search_text)
 
     def verify_group_by_name(self):
-        # expect(self.searched_result.and_(self.page.get_by_text(group_name, exact=True))).to_be_visible()
         expect(self.ele_searched_result).to_be_visible()
 
     def click_searched_group(self, group_name: str):
-        group_locator = self.page.locator("a").filter(has=self.page.get_by_role("heading", name=group_name))
-        expect(group_locator).to_be_visible()
-        group_locator.click()
+        expect(self.ele_searched_group).to_be_visible()
+        self.ele_searched_group.click()
 
     def click_delete_btn(self):
         self.delete_btn.click()
@@ -97,3 +101,14 @@ class GroupsPage(BasePage):
 
     def verify_group_delete_msg(self):
         expect(self.group_delete_msg).to_have_text("Group deleted")
+
+    def get_group_names(self):
+        self._group_name_list = [item.inner_text().strip().lower() for item in self.group_list_items.all()]
+
+    def click_sort_az_and_verify(self):
+        assert self._group_name_list == sorted(self._group_name_list)
+
+    def click_sort_za_and_verify(self):
+        self.sort_za_btn.click()
+        self.get_group_names()
+        assert self._group_name_list == sorted(self._group_name_list, reverse=True)
