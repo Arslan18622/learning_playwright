@@ -2,6 +2,10 @@ Feature: Group Module
 
 Background:
     Given the user is logged in into the portal and on Groups page
+@regression
+Scenario: Sorting the group list
+  When the user clicks on the A-Z button
+  When the user clicks on the Z-A button
 
 #@create_group
 @smoke
@@ -18,6 +22,7 @@ Scenario: Successful create group
   Then the user see success message for group creation
 
 #@depends=create_group
+@smoke
 Scenario: Search for created group
   Given prerequisite scenario "tests/test_groups.py::test_successful_create_group" passed
   When the user clicks on the search field

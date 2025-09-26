@@ -1,6 +1,4 @@
 import time
-
-import pytest
 from pytest_bdd import scenarios, given, when, then, parsers
 from fixtures.page_objects import login_page, groups_page
 from fixtures.json_data import group_data
@@ -54,8 +52,9 @@ def click_left(groups_page):
 
 
 @then("the user clicks on the save button")
-def click_save(groups_page):
+def click_save(groups_page, page):
     groups_page.click_save_btn()
+
 
 @then("the user see success message for group creation")
 def verify_group_created(groups_page):
