@@ -20,7 +20,6 @@ Scenario: Successful create group
   And the user clicks on the save button
   Then the user see success message for group creation
 
-
 @smoke
 Scenario: Search for created group
   Given prerequisite scenario "tests/test_groups.py::test_successful_create_group" passed

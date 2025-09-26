@@ -80,81 +80,59 @@ allure.attach.file()            Yes             Manual              Slower
 allure.attach() with bytes      No              Automatic           Faster
 '''
 
-# Global dictionary to hold test outcomes keyed by test nodeid
+# Global dictionary to hold test outcomes keyed by test nodeid (optional)
 test_statuses = {}
 
+
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-def pytest_runtest_makereport(item,call):
+def pytest_runtest_makereport(item, call):
+    """
+    Hook runs around each test phase (setup, call, teardown).
+    We focus on the 'call' phase which is the actual test function execution.
+    """
 
+    # Let pytest run the test phase and other hooks first
     outcome = yield
-
-    if call.when == "teardown":
-        print(f"\nEnd Test in teardown: {item.nodeid}")
-
     rep = outcome.get_result()
+
+    # Attach this TestReport to the test item object for later reference
     setattr(item, f"rep_{rep.when}", rep)
 
-    # Store the pass/fail status for the call phase
+    # Store pass/fail status for the test call phase in global dict
     if rep.when == "call":
         test_statuses[item.nodeid] = rep.failed
 
 
-
 @pytest.fixture
 def context(context, request):
-    if request.node.rep_setup:
-        print(f"\nStart Test in call: {request.node.name}")
-    yield context  # Pause here: test runs now
+    """
+    Playwright 'context' fixture wrapper for test.
 
-    # Capture artifacts on failure
-    if hasattr(request.node, 'rep_call') and request.node.rep_call.failed:
+    Before yield: test runs.
+    After yield: fixture teardown, capture screenshot on failure and attach to allure.
+    """
+
+    # Yield to execute the test function using this 'context'
+    yield context
+
+    # After test finished execution, check if test failed
+    rep_call = getattr(request.node, "rep_call", None)
+    if rep_call and rep_call.failed and context.pages:
         try:
+            # Capture full page screenshot from Playwright page
             page = context.pages[0]
             png_bytes = page.screenshot(full_page=True)
+
+            # Attach screenshot to allure report
             allure.attach(
                 png_bytes,
                 name=f"{request.node.name}.png",
                 attachment_type=allure.attachment_type.PNG,
             )
         except Exception as error:
-            # Attach error message if screenshot fails
+            # Attach error details if screenshot capturing failed
             allure.attach(
                 f"Unable to take screenshot: {str(error)}",
                 name="screenshot_error.txt",
-                attachment_type=allure.attachment_type.TEXT
+                attachment_type=allure.attachment_type.TEXT,
             )
-
-
-
-#-------------------------------------------------------------------------
-# # Global dictionary to hold test outcomes keyed by test nodeid
-# test_statuses = {}
-#
-# @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-# def pytest_runtest_makereport(item, call):
-#     # Run all other hooks to get the test report object first
-#     outcome = yield
-#     rep = outcome.get_result()
-#
-#     # Store the pass/fail status for the call phase
-#     if rep.when == "call":
-#         test_statuses[item.nodeid] = rep.passed
-#
-#     # If test failed, capture screenshot and attach to allure
-#     if rep.when == "call" and rep.failed:
-#         context = item.funcargs.get("context", None)  # assuming 'context' fixture used for Playwright
-#         if context and context.pages:
-#             try:
-#                 page = context.pages[0]
-#                 png_bytes = page.screenshot(full_page=True)
-#                 allure.attach(
-#                     png_bytes,
-#                     name=f"{item.name}.png",
-#                     attachment_type=allure.attachment_type.PNG,
-#                 )
-#             except Exception as error:
-#                 allure.attach(
-#                     f"Unable to take screenshot: {str(error)}",
-#                     name="screenshot_error.txt",
-#                     attachment_type=allure.attachment_type.TEXT
-#                 )
