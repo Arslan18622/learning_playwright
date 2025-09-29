@@ -32,6 +32,9 @@ class GroupsPage(BasePage):
         self.sort_az_btn = page.locator("label").filter(has_text="A-Z")
         self.sort_za_btn = page.locator("label").filter(has_text="Z-A")
         self.group_list_items = page.locator("h1.capitalize.text-black.text-sm")
+        self.edit_desc_icon = page.locator("[data-test-id=\"editDescId\"]")
+        self.update_group_description = page.locator("[data-test-id=\"descriptionId\"]")
+        self.group_update_msg = page.get_by_text("Group updated")
 
     def set_group_name(self,group_name):
         self._group_name = group_name
@@ -113,5 +116,16 @@ class GroupsPage(BasePage):
         self.sort_za_btn.click()
         self.get_group_names()
         assert self._group_name_list == sorted(self._group_name_list, reverse=True)
+
+    def click_edit_desc_icon(self):
+        self.edit_desc_icon.click()
+
+    def enter_new_group_description(self, edit_group_description: str):
+        self.update_group_description.fill(edit_group_description)
+
+    def verify_group_update_success_msg(self):
+        expect(self.group_update_msg).to_have_text("Group updated")
+
+
 
 

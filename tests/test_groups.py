@@ -107,3 +107,16 @@ def step_click_sort_az(groups_page,page):
 def step_click_sort_za(groups_page):
     groups_page.click_sort_za_and_verify()
 
+@then("the user clicks on the edit description icon")
+def click_edit_desc_icon(groups_page):
+    groups_page.click_edit_desc_icon()
+
+@then("the user update the group description")
+def enter_new_group_description(groups_page, group_data):
+    groups_page.enter_new_group_description(group_data["edit_group_description"])
+
+@then("the user see the success message for updated group")
+def verify_group_updated(groups_page):
+    groups_page.verify_group_update_success_msg()
+
+
