@@ -1,6 +1,6 @@
 Feature: Login Functionality
 @smoke
-Scenario: Successful login 1
+Scenario: Successful login
   Given the user is on the Login page
   When the user clicks on Login with SSO button
   When the user enters the email
