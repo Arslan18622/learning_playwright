@@ -26,6 +26,7 @@ class GroupsPage(BasePage):
         self.group_success_msg = page.get_by_text("Group created")
         self.search_field = page.locator("[data-test-id=\"searchBar\"]")
         self.newly_created_group =  page.locator("[data-test-id=\"searchBar\"]")
+        self.existing_created_group = page.locator("[data-test-id=\"searchBar\"]")
         self.delete_btn = page.get_by_role("button", name="Delete")
         self.yes_btn = page.get_by_role("button", name="Yes")
         self.group_delete_msg = page.get_by_text("Group deleted")

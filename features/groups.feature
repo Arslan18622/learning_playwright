@@ -2,14 +2,14 @@ Feature: Group Module
 
 Background:
     Given the user is logged in into the portal and on Groups page
-#@regression
+
+#@smoke
 Scenario: Sorting the group list
   When the user clicks on the A-Z button
   When the user clicks on the Z-A button
 
 @smoke
 Scenario: Successful create group
-
   When the user clicks on create button
   When the user enter the Group name
   When the user enter the Group Description

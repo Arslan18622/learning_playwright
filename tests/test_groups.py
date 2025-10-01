@@ -118,5 +118,3 @@ def enter_new_group_description(groups_page, group_data):
 @then("the user see the success message for updated group")
 def verify_group_updated(groups_page):
     groups_page.verify_group_update_success_msg()
-
-
