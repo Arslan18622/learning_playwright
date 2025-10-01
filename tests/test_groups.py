@@ -68,6 +68,12 @@ def click_search_field(groups_page):
 
 @then("the user enters the group name")
 def enter_newly_created_group(groups_page, group_data):
+    group_name = group_data["create_group"]["group_name"]
+    groups_page.enter_newly_created_group(group_name)
+
+
+@then("the user enters the existing group name")
+def enter_existing_group_name(groups_page, group_data):
     group_name = group_data["group_search_term"]
     groups_page.enter_newly_created_group(group_name)
 

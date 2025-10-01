@@ -1,8 +1,8 @@
-from pickle import FALSE
 
 import allure
 import pytest
 
+from tests.test_order import ORDER_MAP
 from utils.data_helpers import get_cwd
 from utils.env_helpers import get_base_url, get_env, get_user_name, get_password
 
@@ -31,6 +31,16 @@ def password(env):
 def get_working_dir():
     return get_cwd()
 
+def pytest_collection_modifyitems(session, config, items):
+    # Sort tests according to the ORDER_MAP keys and values
+    def get_order(item):
+        for key, order in ORDER_MAP.items():
+            if key in item.nodeid:
+                return order
+        return 1000  # Default order for tests not listed
+
+    items.sort(key=get_order)
+
 # @pytest.hookimpl(tryfirst=True)
 # def pytest_collection_modifyitems(items):
 #     for item in items:
@@ -50,6 +60,7 @@ def get_working_dir():
 #             else:
 #                 # This tag can act as a dependency provider
 #                 item.add_marker(pytest.mark.dependency(name=mark.name))
+
 
 '''Maximize the browser'''
 @pytest.fixture(scope="session")
@@ -85,7 +96,7 @@ test_statuses = {}
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-def pytest_runtest_makereport(item, call):
+def pytest_runtest_makereport(item):
     """
     Hook runs around each test phase (setup, call, teardown).
     We focus on the 'call' phase which is the actual test function execution.

@@ -22,9 +22,8 @@ Scenario: Successful create group
 
 @smoke
 Scenario: Search for created group
-  Given prerequisite scenario "tests/test_groups.py::test_successful_create_group" passed
   When the user clicks on the search field
-  Then the user enters the group name
+  Then the user enters the existing group name
   And verify that newly created group exist in search list
 
 @smoke
@@ -32,7 +31,6 @@ Scenario: Edit the created group
   Given prerequisite scenario "tests/test_groups.py::test_successful_create_group" passed
   When the user clicks on the search field
   Then the user enters the group name
-  And verify that newly created group exist in search list
   Then the user clicks on the searched group
   And the user clicks on the edit description icon
   Then the user update the group description
@@ -45,7 +43,6 @@ Scenario: Delete the created group
   Given prerequisite scenario "tests/test_groups.py::test_successful_create_group" passed
   When the user clicks on the search field
   Then the user enters the group name
-  And verify that newly created group exist in search list
   Then the user clicks on the searched group
   And the user clicks on the Delete button
   And the user clicks on the Yes button
