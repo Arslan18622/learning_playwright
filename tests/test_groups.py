@@ -65,30 +65,27 @@ def verify_group_created(groups_page):
 def click_search_field(groups_page):
     groups_page.click_search_field()
 
+@then("the user enters the existing group name")
+def enter_existing_group_name(groups_page, group_data):
+    existing_search_group = group_data["group_search_term"]
+    groups_page.enter_newly_created_group(existing_search_group)
+
+
+@then("verify that existing group in search list")
+def select_new_group(groups_page, group_data,page):
+    time.sleep(1)
+    new_group_name = group_data["group_search_term"]
+    groups_page.set_group_name(new_group_name)
+    groups_page.verify_group_by_name()
 
 @then("the user enters the group name")
 def enter_newly_created_group(groups_page, group_data):
     group_name = group_data["create_group"]["group_name"]
     groups_page.enter_newly_created_group(group_name)
 
-
-@then("the user enters the existing group name")
-def enter_existing_group_name(groups_page, group_data):
-    group_name = group_data["group_search_term"]
-    groups_page.enter_newly_created_group(group_name)
-
-
-@then("verify that newly created group exist in search list")
-def select_new_group(groups_page, group_data,page):
-    time.sleep(1)
-    group_name = group_data["group_search_term"]
-    groups_page.set_group_name(group_name)
-    groups_page.verify_group_by_name()
-
-
 @then("the user clicks on the searched group")
 def click_searched_group(groups_page, group_data):
-    group_name = group_data["group_search_term"]
+    group_name = group_data["create_group"]["group_name"]
     groups_page.click_searched_group(group_name)
 
 @then("the user clicks on the Delete button")
@@ -124,5 +121,3 @@ def enter_new_group_description(groups_page, group_data):
 @then("the user see the success message for updated group")
 def verify_group_updated(groups_page):
     groups_page.verify_group_update_success_msg()
-
-

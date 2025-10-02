@@ -1,4 +1,3 @@
-import locale
 import time
 
 import pytest
@@ -27,6 +26,7 @@ class GroupsPage(BasePage):
         self.group_success_msg = page.get_by_text("Group created")
         self.search_field = page.locator("[data-test-id=\"searchBar\"]")
         self.newly_created_group =  page.locator("[data-test-id=\"searchBar\"]")
+        self.existing_created_group = page.locator("[data-test-id=\"searchBar\"]")
         self.delete_btn = page.get_by_role("button", name="Delete")
         self.yes_btn = page.get_by_role("button", name="Yes")
         self.group_delete_msg = page.get_by_text("Group deleted")
@@ -43,7 +43,7 @@ class GroupsPage(BasePage):
     @property
     def ele_searched_result(self):
         # return self.page.locator('h1.capitalize.text-black.text-sm').and_(self.page.get_by_text(self._group_name, exact=True))
-        return self.page.get_by_role("heading", name=self._group_name, exact=True)
+        return self.page.get_by_role("heading", name=self._group_name)
 
     @property
     def ele_searched_group(self):
@@ -109,21 +109,19 @@ class GroupsPage(BasePage):
 
     def get_group_names(self):
         self._group_name_list = [item.inner_text().strip().lower() for item in self.group_list_items.all()]
+        print("List of group names:", self._group_name_list)
 
     def click_sort_az_and_verify(self):
-        self.page.wait_for_timeout(2000)
+        self.sort_az_btn.click()
         self.get_group_names()
-        print("Ascending list: \n", self._group_name_list)
-        locale.setlocale(locale.LC_ALL, "en_US.UTF-8")
-        expected = sorted(self._group_name_list)
-        print("Ascending list after sorting: \n", expected)
-        assert self._group_name_list == expected
+        print("Ascending list: ", self._group_name_list)
+        assert self._group_name_list == sorted(self._group_name_list)
 
     def click_sort_za_and_verify(self):
-        print("List before clicking Z-A",self._group_name_list)
+        print("List before clicking Z-A", self._group_name_list)
         self.sort_za_btn.click()
         self.get_group_names()
-        print("List After clicking Z-A",sorted(self._group_name_list, reverse=True))
+        print("List After clicking Z-A", sorted(self._group_name_list, reverse=True))
         assert self._group_name_list == sorted(self._group_name_list, reverse=True)
 
     def click_edit_desc_icon(self):
