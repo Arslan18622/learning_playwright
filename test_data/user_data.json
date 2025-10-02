@@ -2,7 +2,7 @@
  "groups":{
   "create_group": {
    "group_name": "Test Group Playwright",
-   "group_description": "Test Group Playwright",
+   "group_description": "Test Group Playwright description",
    "available_store_search": "5586"
   },
   "group_search_term": "Group for Can be stocked",

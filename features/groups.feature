@@ -3,7 +3,7 @@ Feature: Group Module
 Background:
     Given the user is logged in into the portal and on Groups page
 
-#@smoke
+@regression
 Scenario: Sorting the group list
   When the user clicks on the A-Z button
   When the user clicks on the Z-A button
@@ -24,7 +24,7 @@ Scenario: Successful create group
 Scenario: Search for created group
   When the user clicks on the search field
   Then the user enters the existing group name
-  And verify that newly created group exist in search list
+  And verify that existing group in search list
 
 @smoke
 Scenario: Edit the created group
