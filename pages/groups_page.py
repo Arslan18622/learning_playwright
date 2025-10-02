@@ -1,3 +1,4 @@
+import locale
 import time
 
 import pytest
@@ -110,11 +111,19 @@ class GroupsPage(BasePage):
         self._group_name_list = [item.inner_text().strip().lower() for item in self.group_list_items.all()]
 
     def click_sort_az_and_verify(self):
-        assert self._group_name_list == sorted(self._group_name_list)
+        self.page.wait_for_timeout(2000)
+        self.get_group_names()
+        print("Ascending list: \n", self._group_name_list)
+        locale.setlocale(locale.LC_ALL, "en_US.UTF-8")
+        expected = sorted(self._group_name_list)
+        print("Ascending list after sorting: \n", expected)
+        assert self._group_name_list == expected
 
     def click_sort_za_and_verify(self):
+        print("List before clicking Z-A",self._group_name_list)
         self.sort_za_btn.click()
         self.get_group_names()
+        print("List After clicking Z-A",sorted(self._group_name_list, reverse=True))
         assert self._group_name_list == sorted(self._group_name_list, reverse=True)
 
     def click_edit_desc_icon(self):

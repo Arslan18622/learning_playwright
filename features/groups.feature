@@ -2,7 +2,7 @@ Feature: Group Module
 
 Background:
     Given the user is logged in into the portal and on Groups page
-#@regression
+@regression
 Scenario: Sorting the group list
   When the user clicks on the A-Z button
   When the user clicks on the Z-A button
