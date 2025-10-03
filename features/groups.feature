@@ -4,9 +4,13 @@ Background:
     Given the user is logged in into the portal and on Groups page
 
 @regression
-Scenario: Sorting the group list
-  When the user clicks on the A-Z button
+Scenario: Verify ascending order
+  Then verify the ascending order
+
+@regression
+Scenario: Verify descending order
   When the user clicks on the Z-A button
+  Then verify the descending order
 
 @smoke
 Scenario: Successful create group

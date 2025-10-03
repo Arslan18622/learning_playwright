@@ -6,7 +6,7 @@ from utils.helper import skip_if_scenario_failed
 
 scenarios('../features/groups.feature')
 
-#Step for prerequisite check in dependent scenario
+#Step for pre-requisite check independent scenario
 @given(parsers.parse('prerequisite scenario "{scenario_nodeid}" passed'))
 def check_prerequisite_scenario(scenario_nodeid):
     # Call helper to skip the test if prerequisite failed
@@ -22,17 +22,17 @@ def click_create_btn(groups_page):
 
 
 @when("the user enter the Group name")
-def enter_group_name(groups_page, group_data,page):
+def enter_group_name(groups_page, group_data):
     groups_page.enter_group_name(group_data["create_group"]["group_name"])
     time.sleep(1)
 
 @when("the user enter the Group Description")
-def enter_group_description(groups_page, group_data,page):
+def enter_group_description(groups_page, group_data):
     groups_page.enter_group_description(group_data["create_group"]["group_description"])
     time.sleep(1)
 
 @when("the user enter the store code")
-def enter_store_code(groups_page, group_data,page):
+def enter_store_code(groups_page, group_data):
     groups_page.enter_store_code(group_data["create_group"]["available_store_search"])
     time.sleep(1)
 
@@ -52,7 +52,7 @@ def click_left(groups_page):
 
 
 @then("the user clicks on the save button")
-def click_save(groups_page, page):
+def click_save(groups_page):
     groups_page.click_save_btn()
 
 
@@ -72,7 +72,7 @@ def enter_existing_group_name(groups_page, group_data):
 
 
 @then("verify that existing group in search list")
-def select_new_group(groups_page, group_data,page):
+def select_new_group(groups_page, group_data):
     time.sleep(1)
     new_group_name = group_data["group_search_term"]
     groups_page.set_group_name(new_group_name)
@@ -100,15 +100,17 @@ def click_yes_btn(groups_page):
 def verify_group_delete_msg(groups_page):
     groups_page.verify_group_delete_msg()
 
-@when("the user clicks on the A-Z button")
-def step_click_sort_az(groups_page):
-    groups_page.click_sort_az_and_verify()
-
+@then("verify the ascending order")
+def verify_asc_order(groups_page):
+    groups_page.verify_asc_order()
 
 @when("the user clicks on the Z-A button")
-def step_click_sort_za(groups_page,page):
-    groups_page.click_sort_za_and_verify()
-    page.pause()
+def click_sort_za(groups_page):
+    groups_page.click_sort_za()
+
+@then("verify the descending order")
+def verify_desc_order(groups_page):
+    groups_page.verify_desc_order()
 
 @then("the user clicks on the edit description icon")
 def click_edit_desc_icon(groups_page):

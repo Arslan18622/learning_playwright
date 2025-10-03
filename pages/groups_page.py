@@ -1,9 +1,7 @@
-import time
-
-import pytest
 from playwright.sync_api import expect
-from pytest_bdd import scenario
 from pages.base_page import BasePage
+from utils.helper import sorted_list
+import pytest_check as check
 
 
 class GroupsPage(BasePage):
@@ -109,20 +107,21 @@ class GroupsPage(BasePage):
 
     def get_group_names(self):
         self._group_name_list = [item.inner_text().strip().lower() for item in self.group_list_items.all()]
-        print("List of group names:", self._group_name_list)
 
-    def click_sort_az_and_verify(self):
+    def verify_asc_order(self):
         self.sort_az_btn.click()
         self.get_group_names()
-        print("Ascending list: ", self._group_name_list)
-        assert self._group_name_list == sorted(self._group_name_list)
+        asc_order_list = sorted_list(self._group_name_list,'asc')
+        check.equal(self._group_name_list, asc_order_list) # Soft assertion
 
-    def click_sort_za_and_verify(self):
-        print("List before clicking Z-A", self._group_name_list)
+    def click_sort_za(self):
+        self.sort_za_btn.click()
+
+    def verify_desc_order(self):
         self.sort_za_btn.click()
         self.get_group_names()
-        print("List After clicking Z-A", sorted(self._group_name_list, reverse=True))
-        assert self._group_name_list == sorted(self._group_name_list, reverse=True)
+        asc_order_list = sorted_list(self._group_name_list, 'desc')
+        check.equal(self._group_name_list, asc_order_list) # Soft assertion
 
     def click_edit_desc_icon(self):
         self.edit_desc_icon.click()
