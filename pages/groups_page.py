@@ -92,7 +92,7 @@ class GroupsPage(BasePage):
     def verify_group_by_name(self):
         expect(self.ele_searched_result).to_be_visible()
 
-    def click_searched_group(self, group_name: str):
+    def click_searched_group(self):
         expect(self.ele_searched_group).to_be_visible()
         self.ele_searched_group.click()
 

@@ -1,3 +1,4 @@
+from pickle import FALSE
 
 import allure
 import pytest
@@ -31,6 +32,7 @@ def password(env):
 def get_working_dir():
     return get_cwd()
 
+'''Hook to set the test order defined in test_order.py file'''
 def pytest_collection_modifyitems(session, config, items):
     # Sort tests according to the ORDER_MAP keys and values
     def get_order(item):
@@ -96,16 +98,16 @@ test_statuses = {}
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-def pytest_runtest_makereport(item):
+def pytest_runtest_makereport(item,call):
     """
     Hook runs around each test phase (setup, call, teardown).
     We focus on the 'call' phase which is the actual test function execution.
     """
-
+    print(f"[Hook] Before {call.when} phase for {item.nodeid}")
     # Let pytest run the test phase and other hooks first
     outcome = yield
     rep = outcome.get_result()
-
+    print(f"[Hook] After {rep.when} phase for {item.nodeid} - Passed: {rep.passed}")
     # Attach this TestReport to the test item object for later reference
     setattr(item, f"rep_{rep.when}", rep)
 
@@ -122,9 +124,12 @@ def context(context, request):
     Before yield: test runs.
     After yield: fixture teardown, capture screenshot on failure and attach to allure.
     """
+    print("[Fixture] Setup (before yield)")
 
     # Yield to execute the test function using this 'context'
     yield context
+
+    print("[Fixture] Teardown (after yield) - Checking test result")
 
     # After test finished execution, check if test failed
     rep_call = getattr(request.node, "rep_call", None)
