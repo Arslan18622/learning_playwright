@@ -1,9 +1,7 @@
 import re
-
 import pytest
-import unicodedata
-from pyuca import Collator
 
+from pyuca import Collator
 from conftest import test_statuses
 
 

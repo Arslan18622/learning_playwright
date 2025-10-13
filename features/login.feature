@@ -1,4 +1,4 @@
-Feature: Login Functionality
+Feature: Login
 @smoke
 Scenario: Successful login
   Given the user is on the Login page

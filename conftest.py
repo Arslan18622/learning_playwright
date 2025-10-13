@@ -1,36 +1,22 @@
-from pickle import FALSE
-
 import allure
 import pytest
 
 from tests.test_order import ORDER_MAP
-from utils.data_helpers import get_cwd
-from utils.env_helpers import get_base_url, get_env, get_user_name, get_password
+from utils.env_loader import load_config
+
+# Global dictionary to hold test outcomes keyed by test nodeid (optional)
+test_statuses = {}
 
 def pytest_addoption(parser):
     parser.addoption("--env", action="store", default="test", choices=["test", "stag", "prod"], help="Environment: test, stag, prod")
 
 
+'''Config fixture to get env, base url, user name and password'''
 @pytest.fixture(scope="session")
-def env(request):
-    return get_env(request)
+def config(request):
+    return load_config(request)
 
-@pytest.fixture(scope="session")
-def base_url(env):
-    return get_base_url(env)
 
-@pytest.fixture(scope="session")
-def user_name(env):
-    return get_user_name(env)
-
-@pytest.fixture(scope="session")
-def password(env):
-    return get_password(env)
-
-'''Fixture to get the current working directory, if required'''
-@pytest.fixture(scope="session")
-def get_working_dir():
-    return get_cwd()
 
 '''Hook to set the test order defined in test_order.py file'''
 def pytest_collection_modifyitems(session, config, items):
@@ -43,40 +29,11 @@ def pytest_collection_modifyitems(session, config, items):
 
     items.sort(key=get_order)
 
-# @pytest.hookimpl(tryfirst=True)
-# def pytest_collection_modifyitems(items):
-#     for item in items:
-#         markers = getattr(item.function, "pytestmark", [])
-#
-#         # Collect dependency providers and consumers
-#         for mark in list(markers):  # copy to avoid modifying while iterating
-#             if mark.name.startswith("depends="):
-#                 dep = mark.name.split("=", 1)[1]
-#
-#                 # Remove the raw marker so pytest won't validate it
-#                 item.own_markers.remove(mark)
-#
-#                 # Add dependency marker instead
-#                 item.add_marker(pytest.mark.dependency(depends=[dep]))
-#
-#             else:
-#                 # This tag can act as a dependency provider
-#                 item.add_marker(pytest.mark.dependency(name=mark.name))
-
-
 '''Maximize the browser'''
 @pytest.fixture(scope="session")
 def browser_context_args(browser_context_args):
     context_args = {**browser_context_args, "viewport": {"width": 1920, "height": 950}}
     return context_args
-
-# def browser_context_args(browser_context_args):
-#     # Get the primary monitor's resolution
-#     monitor = get_monitors()[0]
-#     width, height = monitor.width, monitor.height
-#
-#     context_args = {**browser_context_args, "viewport": {"width": width, "height": height}}
-#     return context_args
 
 @pytest.fixture(scope="session")
 def browser_type_launch_args(browser_type_launch_args):
@@ -93,8 +50,7 @@ allure.attach.file()            Yes             Manual              Slower
 allure.attach() with bytes      No              Automatic           Faster
 '''
 
-# Global dictionary to hold test outcomes keyed by test nodeid (optional)
-test_statuses = {}
+
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
