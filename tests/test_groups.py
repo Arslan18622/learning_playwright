@@ -75,8 +75,7 @@ def enter_existing_group_name(pages, group_data):
 def select_new_group(pages, group_data):
     time.sleep(1)
     group_name = group_data["group_search_term"]
-    (pages.groups.set_group_name(group_name))
-    pages.groups.verify_group_by_name()
+    pages.groups.verify_group_by_name(group_name)
 
 @then("the user enters the group name")
 def enter_newly_created_group(pages, group_data):
@@ -86,8 +85,7 @@ def enter_newly_created_group(pages, group_data):
 @then("the user clicks on the searched group")
 def click_searched_group(pages, group_data):
     new_group_name = group_data["create_group"]["group_name"]
-    pages.groups.set_group_name(new_group_name)
-    pages.groups.click_searched_group()
+    pages.groups.click_searched_group(new_group_name)
 
 @then("the user clicks on the Delete button")
 def click_delete_btn(pages):

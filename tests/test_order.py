@@ -9,7 +9,6 @@ ORDER_MAP = {
     "tests/test_groups.py::test_successful_create_group": 5,
     "tests/test_groups.py::test_edit_the_created_group": 6,
     "tests/test_groups.py::test_Delete_the_created_group": 50,
-
 }
 
 

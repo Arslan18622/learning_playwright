@@ -7,7 +7,7 @@ import pytest_check as check
 class GroupsPage(BasePage):
     def __init__(self, page):
         super().__init__(page)
-        self.__group_name = None
+        # self.__group_name = None
         self.__group_name_list = []
         self.__logo = page.get_by_role("link", name="logo")
         self.__toggle = page.locator("[data-test-id='toggleImg']")
@@ -35,17 +35,24 @@ class GroupsPage(BasePage):
         self.__update_group_description = page.locator("[data-test-id=\"descriptionId\"]")
         self.__group_update_msg = page.get_by_text("Group updated")
 
-    def set_group_name(self,group_name):
-        self.__group_name = group_name
 
-    @property
-    def ele_searched_result(self):
-        # return self.page.locator('h1.capitalize.text-black.text-sm').and_(self.page.get_by_text(self._group_name, exact=True))
-        return self.page.get_by_role("heading", name=self.__group_name)
+    def get_searched_result_element(self, group_name:str):
+        return self.page.get_by_role("heading", name=group_name)
 
-    @property
-    def ele_searched_group(self):
-        return self.page.locator("a").filter(has=self.ele_searched_result)
+    def get_searched_group_name_element(self, group_name:str):
+        return self.page.locator("a").filter(has=self.get_searched_result_element(group_name))
+
+    # def set_group_name(self,group_name):
+    #     self.__group_name = group_name
+    #
+    # @property
+    # def ele_searched_result(self):
+    #     # return self.page.locator('h1.capitalize.text-black.text-sm').and_(self.page.get_by_text(self._group_name, exact=True))
+    #     return self.page.get_by_role("heading", name=self.__group_name)
+    #
+    # @property
+    # def ele_searched_group(self):
+    #     return self.page.locator("a").filter(has=self.ele_searched_result)
 
     def verify_logo(self):
         expect(self.__logo).to_be_visible()
@@ -90,12 +97,12 @@ class GroupsPage(BasePage):
     def enter_newly_created_group(self, group_search_text: str):
         self._fill(self.__newly_created_group,group_search_text)
 
-    def verify_group_by_name(self):
-        expect(self.ele_searched_result).to_be_visible()
+    def verify_group_by_name(self, group_name):
+        expect(self.get_searched_result_element(group_name)).to_be_visible()
 
-    def click_searched_group(self):
-        expect(self.ele_searched_group).to_be_visible()
-        self.ele_searched_group.click()
+    def click_searched_group(self, group_name):
+        expect(self.get_searched_group_name_element(group_name)).to_be_visible()
+        self.get_searched_group_name_element(group_name).click()
 
     def click_delete_btn(self):
         self.__delete_btn.click()
