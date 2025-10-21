@@ -1,6 +1,6 @@
 from playwright.sync_api import expect
 from pages.base_page import BasePage
-from utils.helper import sorted_list
+from utils.helper import sorted_list, normalize, get_list
 import pytest_check as check
 
 
@@ -8,7 +8,7 @@ class GroupsPage(BasePage):
     def __init__(self, page):
         super().__init__(page)
         # self.__group_name = None
-        self.__group_name_list = []
+        # self.__group_name_list = []
         self.__logo = page.get_by_role("link", name="logo")
         self.__toggle = page.locator("[data-test-id='toggleImg']")
         self.__btn_logout = page.get_by_role("button", name="Log out")
@@ -114,23 +114,23 @@ class GroupsPage(BasePage):
         # expect(self.__group_delete_msg).to_have_text("Group deleted")
         check.equal(self._get_text(self.__group_delete_msg), "Group deleted")
 
-    def get_group_names(self):
-        self.__group_name_list = [item.inner_text().strip().lower() for item in self.__group_list_items.all()]
+    # def get_group_names(self):
+    #     self.__group_name_list = [item.inner_text().strip().lower() for item in self.__group_list_items.all()]
 
     def verify_asc_order(self):
         self._click(self.__sort_az_btn)
-        self.get_group_names()
-        asc_order_list = sorted_list(self.__group_name_list,'asc')
-        check.equal(self.__group_name_list, asc_order_list) # Soft assertion
+        # self.get_group_names()
+        asc_order_list = sorted_list(get_list(self.__group_list_items),'asc')
+        check.equal(get_list(self.__group_list_items), asc_order_list) # Soft assertion
 
     def click_sort_za(self):
         self._click(self.__sort_za_btn)
 
     def verify_desc_order(self):
         self._click(self.__sort_za_btn)
-        self.get_group_names()
-        asc_order_list = sorted_list(self.__group_name_list, 'desc')
-        check.equal(self.__group_name_list, asc_order_list) # Soft assertion
+        # self.get_group_names()
+        asc_order_list = sorted_list(get_list(self.__group_list_items), 'desc')
+        check.equal(get_list(self.__group_list_items), asc_order_list) # Soft assertion
 
     def click_edit_desc_icon(self):
         self._click(self.__edit_desc_icon)

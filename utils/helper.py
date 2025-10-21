@@ -52,3 +52,7 @@ def sorted_list(raw_list, order_type):
 
     reverse = order_type == "desc"
     return sorted(raw_list, key=lambda s: c.sort_key(normalize(s)), reverse=reverse)
+
+def get_list(ele):
+    data_list = [item.inner_text().strip().lower() for item in ele.all()]
+    return data_list
