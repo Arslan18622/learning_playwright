@@ -2,7 +2,7 @@ import time
 from pytest_bdd import scenarios, given, when, then, parsers
 from utils.data_loader import group_data
 from utils.helper import skip_if_scenario_failed
-from pages.page_objects import pages
+# from pages.page_objects import pages
 
 scenarios('../features/groups.feature')
 
@@ -14,7 +14,9 @@ def check_prerequisite_scenario(scenario_nodeid):
 
 @given("the user is logged in into the portal and on Groups page")
 def user_is_logged_in(pages,config):
-    pages.login.login(config.base_url, config.username, config.password)
+    # pages.login.login(config.base_url, config.username, config.password)
+    pages.groups.navigate(f"{config.base_url}/groups")
+    pages.groups.wait_for_load_state("networkidle")
 
 @when("the user clicks on create button")
 def click_create_btn(pages):

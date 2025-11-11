@@ -1,110 +1,107 @@
-import allure
+import os
+from pathlib import Path
 import pytest
-
+import allure
+from pages.page_objects import Pages
 from tests.test_order import ORDER_MAP
 from utils.env_loader import load_config
+from setup.session_setup import once_login, cleanup_auth_file
+from teardown.session_teardown import capture_failure_artifacts, manage_videos
 
-# Global dictionary to hold test outcomes keyed by test nodeid (optional)
 test_statuses = {}
+VIDEO_DIR = Path("videos")
+VIDEO_DIR.mkdir(exist_ok=True)
 
+
+# -------------------------------------------------
+# CLI OPTIONS
+# -------------------------------------------------
 def pytest_addoption(parser):
-    parser.addoption("--env", action="store", default="test", choices=["test", "stag", "prod"], help="Environment: test, stag, prod")
+    parser.addoption(
+        "--env", action="store", default="test", choices=["test", "stag", "prod"],
+        help="Environment: test, stag, prod"
+    )
 
-
-'''Config fixture to get env, base url, user name and password'''
+# -------------------------------------------------
+# CONFIG FIXTURE
+# -------------------------------------------------
 @pytest.fixture(scope="session")
 def config(request):
     return load_config(request)
 
 
-
-'''Hook to set the test order defined in test_order.py file'''
+# -------------------------------------------------
+# TEST ORDER FIXTURE
+# -------------------------------------------------
 def pytest_collection_modifyitems(session, config, items):
-    # Sort tests according to the ORDER_MAP keys and values
+    from tests.test_order import ORDER_MAP
+
     def get_order(item):
         for key, order in ORDER_MAP.items():
             if key in item.nodeid:
                 return order
-        return 1000  # Default order for tests not listed
-
+        return 1000
     items.sort(key=get_order)
 
-'''Maximize the browser'''
+
+# -------------------------------------------------
+# BROWSER SETTINGS
+# -------------------------------------------------
 @pytest.fixture(scope="session")
 def browser_context_args(browser_context_args):
-    context_args = {**browser_context_args, "viewport": {"width": 1920, "height": 950}}
-    return context_args
+    return {"viewport":{"width": 1920, "height": 950}}
+
 
 @pytest.fixture(scope="session")
 def browser_type_launch_args(browser_type_launch_args):
-    return {
-        **browser_type_launch_args,
-        "args": ["--window-position=0,0"],   # set browser window position
-    }
-
-'''
-Saving images in case of failure and then attaching with allure
-Key Differences:
-Method                      File Created     Cleanup Required     Performance
-allure.attach.file()            Yes             Manual              Slower
-allure.attach() with bytes      No              Automatic           Faster
-'''
+    return {**browser_type_launch_args, "args": ["--window-position=0,0"]}
 
 
+# -------------------------------------------------
+# ONE-TIME LOGIN FIXTURE
+# -------------------------------------------------
+@pytest.fixture(scope="session")
+def authenticated_state(browser, config, browser_context_args):
+    """Run login once per session."""
+    return once_login(browser, config, browser_context_args)
 
 
+# -------------------------------------------------
+# MAIN PAGE FIXTURE
+# -------------------------------------------------
+@pytest.fixture(scope="function")
+def pages(browser, authenticated_state, request, browser_context_args):
+    """Per-test page fixture with teardown."""
+    context = browser.new_context(
+        storage_state=authenticated_state,
+        record_video_dir="videos",
+        **browser_context_args,
+
+    )
+    page = context.new_page()
+    pages = Pages(page)
+    yield pages
+
+    failed = hasattr(request.node, "rep_call") and request.node.rep_call.failed
+    capture_failure_artifacts(page, request, failed)
+    manage_videos(page, context, failed)
+
+
+# -------------------------------------------------
+# CLEANUP AFTER SESSION
+# -------------------------------------------------
+@pytest.fixture(scope="session", autouse=True)
+def cleanup():
+    yield
+    cleanup_auth_file()
+
+# -------------------------------------------------
+# TEST HOOK FOR REPORTING
+# -------------------------------------------------
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-def pytest_runtest_makereport(item,call):
-    """
-    Hook runs around each test phase (setup, call, teardown).
-    We focus on the 'call' phase which is the actual test function execution.
-    """
-    print(f"[Hook] Before {call.when} phase for {item.nodeid}")
-    # Let pytest run the test phase and other hooks first
+def pytest_runtest_makereport(item, call):
     outcome = yield
     rep = outcome.get_result()
-    print(f"[Hook] After {rep.when} phase for {item.nodeid} - Passed: {rep.passed}")
-    # Attach this TestReport to the test item object for later reference
     setattr(item, f"rep_{rep.when}", rep)
-
-    # Store pass/fail status for the test call phase in global dict
     if rep.when == "call":
         test_statuses[item.nodeid] = rep.failed
-
-
-@pytest.fixture
-def context(context, request):
-    """
-    Playwright 'context' fixture wrapper for test.
-
-    Before yield: test runs.
-    After yield: fixture teardown, capture screenshot on failure and attach to allure.
-    """
-    print("[Fixture] Setup (before yield)")
-
-    # Yield to execute the test function using this 'context'
-    yield context
-
-    print("[Fixture] Teardown (after yield) - Checking test result")
-
-    # After test finished execution, check if test failed
-    rep_call = getattr(request.node, "rep_call", None)
-    if rep_call and rep_call.failed and context.pages:
-        try:
-            # Capture full page screenshot from Playwright page
-            page = context.pages[0]
-            png_bytes = page.screenshot(full_page=True)
-
-            # Attach screenshot to allure report
-            allure.attach(
-                png_bytes,
-                name=f"{request.node.name}.png",
-                attachment_type=allure.attachment_type.PNG,
-            )
-        except Exception as error:
-            # Attach error details if screenshot capturing failed
-            allure.attach(
-                f"Unable to take screenshot: {str(error)}",
-                name="screenshot_error.txt",
-                attachment_type=allure.attachment_type.TEXT,
-            )

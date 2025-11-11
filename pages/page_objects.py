@@ -1,12 +1,11 @@
 import pytest
-
-from pages.groups_page import GroupsPage
 from pages.login_page import LoginPage
+from pages.groups_page import GroupsPage
 
 
-"""Factory class to initialize and provide all page objects."""
 class Pages:
-    def __init__(self,page):
+    """Factory to initialize all page objects using a shared Playwright context."""
+    def __init__(self, page):
         self.page = page
 
     @property
@@ -17,7 +16,8 @@ class Pages:
     def groups(self) -> GroupsPage:
         return GroupsPage(self.page)
 
-"""Fixture to provide all page objects for the current test."""
-@pytest.fixture
-def pages(page) -> Pages:
-    return Pages(page)
+
+# @pytest.fixture(scope="function")
+# def pages(page):
+#     """Provide all page objects for each test using the shared context."""
+#     return Pages(page)

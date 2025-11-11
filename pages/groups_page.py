@@ -12,9 +12,9 @@ class GroupsPage(BasePage):
         self.__logo = page.get_by_role("link", name="logo")
         self.__toggle = page.locator("[data-test-id='toggleImg']")
         self.__btn_logout = page.get_by_role("button", name="Log out")
-        self.__create_btn = page.locator("[data-test-id=\"primaryButton\"]")
-        self.__group_name_txt = page.locator("[data-test-id=\"name\"]")
-        self.__group_description = page.locator("[data-test-id=\"descriptionId\"]")
+        self.__create_btn = page.locator("[data-test-id='primaryButton']")
+        self.__group_name_txt = page.locator("[data-test-id='name']")
+        self.__group_description = page.locator("[data-test-id='descriptionId']")
         self.__store_code = page.get_by_role("textbox", name="type or paste in").nth(1)
         self.__no_store_msg = page.get_by_role("heading", name="No stores found.")
         self.__store_list_item = page.get_by_role("listitem")
@@ -22,17 +22,17 @@ class GroupsPage(BasePage):
         self.__left_btn = page.get_by_role("button", name="left")
         self.__save_btn = page.get_by_role("button", name="Save")
         self.__group_success_msg = page.get_by_text("Group created")
-        self.__search_field = page.locator("[data-test-id=\"searchBar\"]")
-        self.__newly_created_group =  page.locator("[data-test-id=\"searchBar\"]")
-        self.__existing_created_group = page.locator("[data-test-id=\"searchBar\"]")
+        self.__search_field = page.locator("[data-test-id='searchBar']")
+        self.__newly_created_group =  page.locator("[data-test-id='searchBar']")
+        self.__existing_created_group = page.locator("[data-test-id='searchBar']")
         self.__delete_btn = page.get_by_role("button", name="Delete")
         self.__yes_btn = page.get_by_role("button", name="Yes")
         self.__group_delete_msg = page.get_by_text("Group deleted")
         self.__sort_az_btn = page.locator("label").filter(has_text="A-Z")
         self.__sort_za_btn = page.locator("label").filter(has_text="Z-A")
         self.__group_list_items = page.locator("h1.capitalize.text-black.text-sm")
-        self.__edit_desc_icon = page.locator("[data-test-id=\"editDescId\"]")
-        self.__update_group_description = page.locator("[data-test-id=\"descriptionId\"]")
+        self.__edit_desc_icon = page.locator("[data-test-id='editDescId']")
+        self.__update_group_description = page.locator("[data-test-id='descriptionId']")
         self.__group_update_msg = page.get_by_text("Group updated")
 
 
@@ -127,7 +127,6 @@ class GroupsPage(BasePage):
         self._click(self.__sort_za_btn)
 
     def verify_desc_order(self):
-        self._click(self.__sort_za_btn)
         # self.get_group_names()
         asc_order_list = sorted_list(get_list(self.__group_list_items), 'desc')
         check.equal(get_list(self.__group_list_items), asc_order_list) # Soft assertion

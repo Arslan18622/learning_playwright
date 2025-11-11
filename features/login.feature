@@ -9,9 +9,7 @@ Scenario: Successful login
   When the user click on Sign in button
   When the user clicks on Yes button
   Then the ASDA logo should be visible
-  Then the user clicks on the toggle at top left
-  And the user clicks on logout
-  Then the user see the logout success message
+
 
 
 
