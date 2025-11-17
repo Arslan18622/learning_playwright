@@ -1,9 +1,6 @@
-import os
 from pathlib import Path
 import pytest
-import allure
 from pages.page_objects import Pages
-from tests.test_order import ORDER_MAP
 from utils.env_loader import load_config
 from setup.session_setup import once_login, cleanup_auth_file
 from teardown.session_teardown import capture_failure_artifacts, manage_videos
@@ -33,7 +30,7 @@ def config(request):
 # -------------------------------------------------
 # TEST ORDER FIXTURE
 # -------------------------------------------------
-def pytest_collection_modifyitems(session, config, items):
+def pytest_collection_modifyitems(items):
     from tests.test_order import ORDER_MAP
 
     def get_order(item):
@@ -48,7 +45,7 @@ def pytest_collection_modifyitems(session, config, items):
 # BROWSER SETTINGS
 # -------------------------------------------------
 @pytest.fixture(scope="session")
-def browser_context_args(browser_context_args):
+def browser_context_args():
     return {"viewport":{"width": 1920, "height": 950}}
 
 
@@ -99,7 +96,7 @@ def cleanup():
 # TEST HOOK FOR REPORTING
 # -------------------------------------------------
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-def pytest_runtest_makereport(item, call):
+def pytest_runtest_makereport(item):
     outcome = yield
     rep = outcome.get_result()
     setattr(item, f"rep_{rep.when}", rep)

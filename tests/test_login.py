@@ -11,9 +11,9 @@ scenarios('../features/login.feature')
 # ✅ Local override of 'pages' fixture
 # This ensures login tests use a completely fresh, unauthenticated browser context.
 @pytest.fixture(scope="function")
-def pages(browser):
+def pages(browser,browser_context_args):
     print("[Login Override] Using fresh unauthenticated context for login tests.")
-    context = browser.new_context()   # no storage_state viewport={"width": 1920, "height": 950}
+    context = browser.new_context(**browser_context_args)   # no storage_state viewport={"width": 1920, "height": 950}
     page = context.new_page()
     pages = Pages(page)
     yield pages

@@ -7,8 +7,6 @@ import pytest_check as check
 class GroupsPage(BasePage):
     def __init__(self, page):
         super().__init__(page)
-        # self.__group_name = None
-        # self.__group_name_list = []
         self.__logo = page.get_by_role("link", name="logo")
         self.__toggle = page.locator("[data-test-id='toggleImg']")
         self.__btn_logout = page.get_by_role("button", name="Log out")
@@ -41,18 +39,6 @@ class GroupsPage(BasePage):
 
     def get_searched_group_name_element(self, group_name:str):
         return self.page.locator("a").filter(has=self.get_searched_result_element(group_name))
-
-    # def set_group_name(self,group_name):
-    #     self.__group_name = group_name
-    #
-    # @property
-    # def ele_searched_result(self):
-    #     # return self.page.locator('h1.capitalize.text-black.text-sm').and_(self.page.get_by_text(self._group_name, exact=True))
-    #     return self.page.get_by_role("heading", name=self.__group_name)
-    #
-    # @property
-    # def ele_searched_group(self):
-    #     return self.page.locator("a").filter(has=self.ele_searched_result)
 
     def verify_logo(self):
         expect(self.__logo).to_be_visible()
@@ -88,7 +74,6 @@ class GroupsPage(BasePage):
         self._click(self.__save_btn)
 
     def verify_group_success_msg(self):
-        # expect(self.__group_success_msg).to_have_text("Group created")
         check.equal(self._get_text(self.__group_success_msg), "Group created")
 
     def click_search_field(self):
@@ -111,11 +96,7 @@ class GroupsPage(BasePage):
         self._click(self.__yes_btn)
 
     def verify_group_delete_msg(self):
-        # expect(self.__group_delete_msg).to_have_text("Group deleted")
         check.equal(self._get_text(self.__group_delete_msg), "Group deleted")
-
-    # def get_group_names(self):
-    #     self.__group_name_list = [item.inner_text().strip().lower() for item in self.__group_list_items.all()]
 
     def verify_asc_order(self):
         self._click(self.__sort_az_btn)
@@ -127,7 +108,6 @@ class GroupsPage(BasePage):
         self._click(self.__sort_za_btn)
 
     def verify_desc_order(self):
-        # self.get_group_names()
         asc_order_list = sorted_list(get_list(self.__group_list_items), 'desc')
         check.equal(get_list(self.__group_list_items), asc_order_list) # Soft assertion
 
@@ -138,7 +118,6 @@ class GroupsPage(BasePage):
         self._fill(self.__update_group_description, edit_group_description)
 
     def verify_group_update_success_msg(self):
-        # expect(self.__group_update_msg).to_have_text("Group updated")
         check.equal(self._get_text(self.__group_update_msg), "Group updated")
 
 
