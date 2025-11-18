@@ -1,6 +1,6 @@
 Feature: Constants & Calculations
 
-@regression
+
 Scenario: Successful create constant
     Given the user is logged in into the portal and on constant & calculation page
     When the user clicks on the toggle button at the top left

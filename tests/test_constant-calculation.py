@@ -1,14 +1,16 @@
 from playwright.sync_api import expect
 from pytest_bdd import scenarios, given, when, then
-from pages.page_objects import pages
+#from pages.page_objects import pages
+from utils.data_loader import constant_cal_data
 import time
 
 scenarios('../features/constant-calculation.feature')
 
 @given("the user is logged in into the portal and on constant & calculation page")
 def user_is_logged_in(pages,config):
-    pages.login.login(f"{config.base_url}/", config.username, config.password)
-    time.sleep(1)
+    pages.groups.navigate(f"{config.base_url}/groups")
+    pages.groups.wait_for_load_state("networkidle")
+    #pages.login.login(f"{config.base_url}/", config.username, config.password)
 
 @when("the user clicks on the toggle button at the top left")
 def click_toggle_button(pages):
