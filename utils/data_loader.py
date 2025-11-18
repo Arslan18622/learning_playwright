@@ -41,3 +41,11 @@ def group_data():
     """Provide only group data from preloaded JSON."""
     data = get_data()
     return data["data"]["groups"]
+
+@pytest.fixture
+def constant_cal_data():
+    """Provide only constant data from preloaded JSON."""
+    data = get_data()
+    return data["data"]["constant_calculation"]
+
+

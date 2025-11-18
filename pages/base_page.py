@@ -19,7 +19,7 @@ class BasePage:
         self.page.wait_for_load_state(state)
 
     # convenience wrappers to keep page objects small
-    def _click(self, locator: Locator, **kwargs):
+    def _click(self, locator: Locator, **kwargs: object) -> None:
         return safe_click(locator, **kwargs)
 
     def _fill(self, locator: Locator, value: str, **kwargs):

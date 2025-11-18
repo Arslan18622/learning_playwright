@@ -1,8 +1,11 @@
 import allure
 import pytest
-
 from tests.test_order import ORDER_MAP
 from utils.env_loader import load_config
+
+pytest_plugins = [
+    "utils.data_loader"  #Registers your fixtures globally
+]
 
 # Global dictionary to hold test outcomes keyed by test nodeid (optional)
 test_statuses = {}
@@ -15,7 +18,6 @@ def pytest_addoption(parser):
 @pytest.fixture(scope="session")
 def config(request):
     return load_config(request)
-
 
 
 '''Hook to set the test order defined in test_order.py file'''
