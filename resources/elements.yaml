@@ -1,0 +1,16 @@
+login_page:
+  sso_button: "button:has-text('Login with SSO')"
+  username_field: "#username"
+  next_button: "button:has-text('Next')"
+  password_field: "#password"
+  sign_in_button: "button:has-text('Sign in')"
+  yes_button: "button:has-text('Yes')"
+  logout_message: "text=You have successfully logged out"
+
+  self.__btnLogIn = page.locator("[data-test-id=\"primaryButton\"]")
+  self.__txt_username = page.get_by_role("textbox", name="Enter your email, phone, or")
+  self.__btnNext = page.get_by_role("button", name="Next")
+  self.__txt_password = page.get_by_role("textbox", name="Enter the password for ritest")
+  self.__btnSignIn = page.get_by_role("button", name="Sign in")
+  self.__btnYes = page.get_by_role("button", name="Yes")
+  self.__logout_message = page.get_by_text("Successfully logged out of Stockwise App")

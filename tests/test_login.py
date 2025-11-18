@@ -1,7 +1,25 @@
+import pytest
 from pytest_bdd import scenarios, given, when, then
-from pages.page_objects import pages
+
+from pages.page_objects import Pages
+
+# from pages.page_objects import pages
+
 
 scenarios('../features/login.feature')
+
+# ✅ Local override of 'pages' fixture
+# This ensures login tests use a completely fresh, unauthenticated browser context.
+@pytest.fixture(scope="function")
+def pages(browser,browser_context_args):
+    print("[Login Override] Using fresh unauthenticated context for login tests.")
+    context = browser.new_context(**browser_context_args)   # no storage_state viewport={"width": 1920, "height": 950}
+    page = context.new_page()
+    pages = Pages(page)
+    yield pages
+    context.close()
+    print("[Login Override] Closed unauthenticated context.")
+
 
 @given("the user is on the Login page")
 def i_on_login_page(pages,config):
@@ -34,8 +52,7 @@ def click_yes_button(pages):
     pages.login.click_yes()
 
 @then("the ASDA logo should be visible")
-def verify_logo(pages,page):
-    page.pause()
+def verify_logo(pages):
     pages.groups.verify_logo()
 
 @then("the user clicks on the toggle at top left")

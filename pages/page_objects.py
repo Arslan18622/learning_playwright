@@ -1,13 +1,14 @@
 import pytest
 from pages.constantcalculation_page import ConstantCalculationPage
-from pages.groups_page import GroupsPage
 from pages.login_page import LoginPage
+from pages.groups_page import GroupsPage
 
 
 """Factory class to initialize and provide all page objects."""
 
 class Pages:
-    def __init__(self,page):
+    """Factory to initialize all page objects using a shared Playwright context."""
+    def __init__(self, page):
         self.page = page
 
     @property
