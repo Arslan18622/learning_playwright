@@ -21,7 +21,7 @@ def user_is_logged_in(pages,config):
 @when("the user clicks on create button")
 def click_create_btn(pages):
     pages.groups.click_create_btn()
-
+    pages.groups.wait_for_load_state("networkidle")
 
 @when("the user enter the Group name")
 def enter_group_name(pages, group_data):
@@ -36,7 +36,7 @@ def enter_group_description(pages, group_data):
 @when("the user enter the store code")
 def enter_store_code(pages, group_data):
     pages.groups.enter_store_code(group_data["create_group"]["available_store_search"])
-    time.sleep(1)
+    #time.sleep(1)
 
 @then("the search results should be visible")
 def verify_search_results(pages):
@@ -45,12 +45,12 @@ def verify_search_results(pages):
 @then("the user select store")
 def select_store(pages):
     pages.groups.click_checkbox()
-    time.sleep(1)
+    #time.sleep(1)
 
 @then("the user clicks on the left icon")
 def click_left(pages):
     pages.groups.click_left_btn()
-    time.sleep(1)
+    #time.sleep(1)
 
 
 @then("the user clicks on the save button")
@@ -61,7 +61,7 @@ def click_save(pages):
 @then("the user see success message for group creation")
 def verify_group_created(pages):
     pages.groups.verify_group_success_msg()
-    time.sleep(1)
+    #time.sleep(1)
 
 @when("the user clicks on the search field")
 def click_search_field(pages):
@@ -88,6 +88,7 @@ def enter_newly_created_group(pages, group_data):
 def click_searched_group(pages, group_data):
     new_group_name = group_data["create_group"]["group_name"]
     pages.groups.click_searched_group(new_group_name)
+    pages.groups.wait_for_load_state("networkidle")
 
 @then("the user clicks on the Delete button")
 def click_delete_btn(pages):
@@ -116,6 +117,7 @@ def verify_desc_order(pages):
 @then("the user clicks on the edit description icon")
 def click_edit_desc_icon(pages):
     pages.groups.click_edit_desc_icon()
+    pages.groups.wait_for_load_state("networkidle")
 
 @then("the user update the group description")
 def enter_new_group_description(pages, group_data):

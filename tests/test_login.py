@@ -4,8 +4,6 @@ from pytest_bdd import scenarios, given, when, then
 from pages.page_objects import Pages
 
 # from pages.page_objects import pages
-
-
 scenarios('../features/login.feature')
 
 # ✅ Local override of 'pages' fixture
@@ -28,6 +26,7 @@ def i_on_login_page(pages,config):
 @when("the user clicks on Login with SSO button")
 def click_login_with_sso_button(pages):
     pages.login.click_login()
+    pages.login.wait_for_load_state("networkidle")
 
 @when("the user enters the email")
 def enter_email(pages, config):
@@ -46,10 +45,12 @@ def enter_password(pages, config):
 @when("the user click on Sign in button")
 def click_sign_in_button(pages):
     pages.login.click_sign_in()
+    pages.login.wait_for_load_state("networkidle")
 
 @when("the user clicks on Yes button")
 def click_yes_button(pages):
     pages.login.click_yes()
+    pages.login.wait_for_load_state("networkidle")
 
 @then("the ASDA logo should be visible")
 def verify_logo(pages):

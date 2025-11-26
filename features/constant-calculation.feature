@@ -3,8 +3,6 @@ Feature: Constants & Calculations
 
 Scenario: Successful create constant
     Given the user is logged in into the portal and on constant & calculation page
-    When the user clicks on the toggle button at the top left
-    And the user clicks on the constants & calculation
     When the user clicks on the attribute groups
     And the user clicks on the create button
     Then the user enters the value for the constant
@@ -15,8 +13,6 @@ Scenario: Successful create constant
 @smoke
 Scenario: Successful create calculation
     Given the user is logged in into the portal and on constant & calculation page
-    When the user clicks on the toggle button at the top left
-    And the user clicks on the constants & calculation
     When the user clicks on the attribute groups
     And the user clicks on the calculations tab
     Then the user clicks on the Create button

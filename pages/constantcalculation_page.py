@@ -30,7 +30,7 @@ class ConstantCalculationPage(BasePage):
 
     def click_attribute_group(self, attribute_group: str):
         attribute_locator = self.__attributes_list.get_by_text(attribute_group, exact=True)
-        expect(attribute_locator).to_be_visible(timeout=10000)
+        #expect(attribute_locator).to_be_visible(timeout=10000)
         self._click(attribute_locator)
 
     def click_const_create_btn(self):

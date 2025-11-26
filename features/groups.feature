@@ -24,13 +24,13 @@ Scenario: Successful create group
   And the user clicks on the save button
   Then the user see success message for group creation
 
-@smoke
+@regression
 Scenario: Search for created group
   When the user clicks on the search field
   Then the user enters the existing group name
   And verify that existing group in search list
 
-@smoke
+@regression
 Scenario: Edit the created group
   Given prerequisite scenario "tests/test_groups.py::test_successful_create_group" passed
   When the user clicks on the search field
@@ -42,7 +42,7 @@ Scenario: Edit the created group
   Then the user see the success message for updated group
 
 
-@smoke
+@regression
 Scenario: Delete the created group
   Given prerequisite scenario "tests/test_groups.py::test_successful_create_group" passed
   When the user clicks on the search field

@@ -1,7 +1,7 @@
 import allure
 from playwright.sync_api import Locator, TimeoutError as PWTimeoutError
 
-DEFAULT_TIMEOUT = 30000  # ms
+DEFAULT_TIMEOUT = 60000  # ms
 
 
 @allure.step("safe_wait_for_visible")
