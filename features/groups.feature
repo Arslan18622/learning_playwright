@@ -25,7 +25,7 @@ Scenario: Successful create group
   Then the user see success message for group creation
 
 @regression
-Scenario: Search for created group
+Scenario: Search for existing group
   When the user clicks on the search field
   Then the user enters the existing group name
   And verify that existing group in search list

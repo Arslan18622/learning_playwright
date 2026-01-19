@@ -21,6 +21,14 @@ class ConstantCalculationPage(BasePage):
         self.__plus_btn = page.locator('[data-test-id="up-btn"]')
         self.__formula_rows = self.page.locator("div.flex.gap-2.my-3")
         self.__cal_success_msg = page.get_by_text("Calculation created")
+        self.__const_search = page.locator("[data-test-id=\"searchBar\"]")
+        self.__yes_btn = page.get_by_role("button", name="Yes")
+        self.__const_update_msg = page.get_by_text("Constant updated")
+
+    # each row is inside 'a'. Look for an <h1> nested anywhere inside 'a'. The dot (.) means inside this element.
+    # "normalize-space(text()" ensure leading spaces,trailing spaces and multiple spaces are removed. Select the <a> element that contains an <h1> whose text is exactly "2"
+    def get_searched_const_value_element(self, constant_value:str):
+        return self.page.locator(f"xpath=//a[.//h1[normalize-space(text())='{constant_value}']]")
 
     def click_toggle(self):
         self._click(self.__toggle)
@@ -113,3 +121,22 @@ class ConstantCalculationPage(BasePage):
     def verify_cal_success_msg(self):
         expect(self.__cal_success_msg).to_have_text("Calculation created")
         #check.equal(self._get_text(self.__cal_success_msg), "Calculation created")
+
+    def click_const_search(self):
+        self._click(self.__const_search)
+
+    def enter_const_value_search(self, constant_search_term:str):
+        self._fill(self.__const_search,constant_search_term)
+
+    def click_searched_const(self, constant_value):
+        expect(self.get_searched_const_value_element(constant_value)).to_be_visible()
+        self.get_searched_const_value_element(constant_value).click()
+
+    def enter_new_const_description(self, edit_constant_description:str):
+        self._fill(self.__description_field, edit_constant_description)
+
+    def click_yes_btn(self):
+        self._click(self.__yes_btn)
+
+    def verify_const_update_msg(self):
+        expect(self.__const_update_msg).to_have_text("Constant updated")

@@ -77,6 +77,28 @@ def verify_calculation_success_msg(pages):
     pages.constantcalculation.verify_cal_success_msg()
     #time.sleep(1)
 
+@when("the user clicks on the search field")
+def click_constant_search(pages):
+    pages.constantcalculation.click_const_search()
 
+@then("the user enters the constant value")
+def enter_constant_value_search(pages, constant_cal_data):
+    constant_value = constant_cal_data["constant_search_term"]
+    pages.constantcalculation.enter_const_value_search(constant_value)
 
+@then("the user clicks on the searched constant")
+def click_searched_constant(pages, constant_cal_data):
+    new_constant_value = constant_cal_data["create_constant"]["constant_value"]
+    pages.constantcalculation.click_searched_const(new_constant_value)
 
+@then("the user update the constant description")
+def enter_new_constant_description(pages, constant_cal_data):
+    pages.constantcalculation.enter_new_const_description(constant_cal_data["edit_constant_description"])
+
+@then("the user clicks yes button")
+def click_yes_button(pages):
+    pages.constantcalculation.click_yes_btn()
+
+@then("the user see the success message for updated constant")
+def verify_constant_update_msg(pages):
+    pages.constantcalculation.verify_const_update_msg()

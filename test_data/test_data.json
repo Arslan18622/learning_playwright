@@ -1,6 +1,8 @@
 {
- "groups":{
-  "create_group": {
+ "groups":
+ {
+  "create_group":
+  {
    "group_name": "Test Group Playwright",
    "group_description": "Test Group Playwright Description",
    "available_store_search": "5586"
@@ -11,11 +13,15 @@
 
  "constant_calculation": {
   "attribute_groups": "Item_sale",
-  "create_constant": {
+   "constant_search_term": "2",
+   "edit_constant_description": "testing description for update scenario",
+  "create_constant":
+  {
    "constant_value": "2",
    "constant_description": "create constant Description"
   },
-  "create_calculation": {
+  "create_calculation":
+  {
   "calculation_name": "Prime on hand Calculation",
   "calculation_description": "create calculation Description",
   "formula": [
